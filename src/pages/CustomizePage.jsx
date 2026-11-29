@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowArcLeft,
   ArrowArcRight,
@@ -13,13 +13,8 @@ import {
   UploadSimple,
   Warning,
 } from '@phosphor-icons/react';
-import {
-  CATALOG_ARCHETYPES,
-  COLLAR_VARIANTS,
-  JERSEY_SWATCHES,
-  PATTERN_PRESETS,
-  SLEEVE_VARIANTS,
-} from '../data/catalogData';
+import { CATALOG_ARCHETYPES } from '../data/catalogData';
+import { useCatalogData } from '../hooks/useCatalogData';
 import {
   hydrateDesignState,
   loadLocalDesignByRef,
@@ -94,9 +89,11 @@ function resolveInitialDesign(templateSlug, designRef) {
 }
 
 export function CustomizePage() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialTemplate = searchParams.get('template');
   const initialDesignRef = searchParams.get('design');
+  const { products, patterns, colors, collars, sleeves } = useCatalogData();
 
   const [design, setDesign] = useState(() =>
     resolveInitialDesign(initialTemplate, initialDesignRef)
@@ -229,6 +226,11 @@ export function CustomizePage() {
     }));
   };
 
+  const activeProduct = useMemo(
+    () => products.find((p) => p.slug === design.productId) || products[0] || CATALOG_ARCHETYPES[0],
+    [products, design.productId]
+  );
+
   const handleSaveDesign = async () => {
     setSavingDesign(true);
     try {
@@ -243,11 +245,22 @@ export function CustomizePage() {
 
       const record = await saveDesignConfig({
         designState: design,
+        productUuid: activeProduct?.id && activeProduct.id !== activeProduct.slug ? activeProduct.id : null,
         previewFrontUrl,
       });
       setSavedRecord(record);
+      return record;
     } finally {
       setSavingDesign(false);
+    }
+  };
+
+  const handleProceedToOrder = async () => {
+    const rec = savedRecord || (await handleSaveDesign());
+    if (rec?.publicRef) {
+      navigate(`/order?design=${rec.publicRef}&template=${design.productId}`);
+    } else {
+      navigate(`/order?template=${design.productId}`);
     }
   };
 
@@ -343,7 +356,10 @@ export function CustomizePage() {
                 }
               >
                 <LazyStudioCanvas
-                  kitConfig={design}
+                  kitConfig={{
+                    ...design,
+                    modelGlbUrl: activeProduct?.model_glb_url || null,
+                  }}
                   cameraTarget={VIEW_PRESETS[cameraView]}
                   interactive
                   controlsRef={controlsRef}
@@ -429,7 +445,7 @@ export function CustomizePage() {
                       onChange={(e) => updateField('productId', e.target.value)}
                       className="w-full px-3 py-2 text-xs font-semibold bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px]"
                     >
-                      {CATALOG_ARCHETYPES.map((kit) => (
+                      {products.map((kit) => (
                         <option key={kit.slug} value={kit.slug}>
                           {kit.name}
                         </option>
@@ -447,7 +463,7 @@ export function CustomizePage() {
                       onChange={(e) => updateField('collarVariant', e.target.value)}
                       className="w-full px-3 py-2 text-xs font-semibold bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px]"
                     >
-                      {COLLAR_VARIANTS.map((c) => (
+                      {collars.map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.label}
                         </option>
@@ -461,7 +477,7 @@ export function CustomizePage() {
                     Sleeve Cut
                   </label>
                   <div className="grid grid-cols-2 gap-2">
-                    {SLEEVE_VARIANTS.map((item) => (
+                    {sleeves.map((item) => (
                       <button
                         key={item.id}
                         type="button"
@@ -494,7 +510,7 @@ export function CustomizePage() {
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {JERSEY_SWATCHES.map((swatch) => (
+                      {colors.map((swatch) => (
                         <button
                           key={`${zone.key}-${swatch.id}`}
                           type="button"
@@ -519,7 +535,7 @@ export function CustomizePage() {
             {activeTab === 'pattern' && (
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-2">
-                  {PATTERN_PRESETS.map((pat) => (
+                  {patterns.map((pat) => (
                     <button
                       key={pat.id}
                       type="button"
@@ -541,7 +557,7 @@ export function CustomizePage() {
                       Pattern Accent Color
                     </span>
                     <div className="flex flex-wrap gap-2">
-                      {JERSEY_SWATCHES.map((swatch) => (
+                      {colors.map((swatch) => (
                         <button
                           key={`pat-${swatch.id}`}
                           type="button"
@@ -810,24 +826,15 @@ export function CustomizePage() {
                   {savingDesign ? 'Saving...' : 'Save Design'}
                 </button>
 
-                <Link
-                  to={
-                    savedRecord
-                      ? `/order?design=${savedRecord.publicRef}&template=${design.productId}`
-                      : `/order?template=${design.productId}`
-                  }
-                  onClick={() => {
-                    if (!savedRecord) {
-                      saveDesignConfig({ designState: design }).then((rec) =>
-                        setSavedRecord(rec)
-                      );
-                    }
-                  }}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#0047FF] hover:bg-[#0039CC] text-white text-xs font-bold uppercase tracking-[0.12em] rounded-[4px]"
+                <button
+                  type="button"
+                  onClick={handleProceedToOrder}
+                  disabled={savingDesign}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#0047FF] hover:bg-[#0039CC] text-white text-xs font-bold uppercase tracking-[0.12em] rounded-[4px] cursor-pointer disabled:opacity-60"
                 >
                   Order Sizes
                   <ArrowUpRight size={15} weight="bold" />
-                </Link>
+                </button>
               </div>
 
               {savedRecord && (

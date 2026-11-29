@@ -1,17 +1,21 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, SlidersHorizontal } from '@phosphor-icons/react';
-import { CATALOG_ARCHETYPES } from '../data/catalogData';
-
-const CATEGORIES = ['All', 'Football / Futsal', 'Football / Rugby', 'Esports / Motorsport', 'Basketball / Training'];
+import { useCatalogData } from '../hooks/useCatalogData';
 
 export function CatalogPage() {
+  const { products } = useCatalogData();
   const [selectedCategory, setSelectedCategory] = useState('All');
 
+  const categories = useMemo(
+    () => ['All', ...new Set(products.map((p) => p.category).filter(Boolean))],
+    [products]
+  );
+
   const filteredKits = useMemo(() => {
-    if (selectedCategory === 'All') return CATALOG_ARCHETYPES;
-    return CATALOG_ARCHETYPES.filter((kit) => kit.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === 'All') return products;
+    return products.filter((kit) => kit.category === selectedCategory);
+  }, [products, selectedCategory]);
 
   return (
     <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)] py-12 lg:py-16">
@@ -42,7 +46,7 @@ export function CatalogPage() {
 
         {/* Category Filter Tabs */}
         <div className="flex flex-wrap items-center gap-2 py-6">
-          {CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const active = selectedCategory === category;
             return (
               <button

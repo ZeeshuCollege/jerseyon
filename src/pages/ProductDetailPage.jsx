@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Check, Ruler, SlidersHorizontal } from '@phosphor-icons/react';
-import { CATALOG_ARCHETYPES } from '../data/catalogData';
+import { useCatalogData } from '../hooks/useCatalogData';
 
 const LazyProductCanvas = lazy(() =>
   import('../components/three/JerseyScrollCanvas').then((m) => ({
@@ -20,7 +20,8 @@ const REFERENCE_SIZING = [
 
 export function ProductDetailPage() {
   const { slug } = useParams();
-  const product = CATALOG_ARCHETYPES.find((p) => p.slug === slug);
+  const { products } = useCatalogData();
+  const product = products.find((p) => p.slug === slug);
   const [side, setSide] = useState('front');
 
   if (!product) {
@@ -86,6 +87,7 @@ export function ProductDetailPage() {
                 <LazyProductCanvas
                   kitConfig={{
                     ...product.presetConfig,
+                    modelGlbUrl: product.model_glb_url || null,
                     sleeveVariant:
                       product.sleeves === 'Long Sleeve' ? 'long-sleeve' : 'short-sleeve',
                     collarVariant:

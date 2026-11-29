@@ -9,6 +9,7 @@ import {
   SlidersHorizontal,
 } from '@phosphor-icons/react';
 import { CATALOG_ARCHETYPES, JERSEY_SWATCHES } from '../data/catalogData';
+import { useCatalogData } from '../hooks/useCatalogData';
 import { ScrollShowcaseTemplate } from '../components/ScrollShowcaseTemplate';
 
 const LazyHeroCanvas = lazy(() =>
@@ -17,9 +18,9 @@ const LazyHeroCanvas = lazy(() =>
   }))
 );
 
-const HERO_SWATCHES = JERSEY_SWATCHES.slice(0, 5);
-
 export function HomePage() {
+  const { products, colors } = useCatalogData();
+  const heroSwatches = colors.slice(0, 5);
   const [heroBodyHex, setHeroBodyHex] = useState('#F4F4F0');
   const [heroAccentHex, setHeroAccentHex] = useState('#0047FF');
   const [heroSide, setHeroSide] = useState('front');
@@ -137,7 +138,7 @@ export function HomePage() {
                     <span className="font-mono text-[10px] uppercase tracking-widest text-[#9CA3AF]">
                       Base
                     </span>
-                    {HERO_SWATCHES.slice(0, 3).map((swatch) => (
+                    {heroSwatches.slice(0, 3).map((swatch) => (
                       <button
                         key={`body-${swatch.id}`}
                         type="button"
@@ -157,7 +158,7 @@ export function HomePage() {
                     <span className="font-mono text-[10px] uppercase tracking-widest text-[#9CA3AF]">
                       Trim
                     </span>
-                    {HERO_SWATCHES.slice(2, 5).map((swatch) => (
+                    {heroSwatches.slice(2, 5).map((swatch) => (
                       <button
                         key={`trim-${swatch.id}`}
                         type="button"
@@ -250,7 +251,7 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {CATALOG_ARCHETYPES.map((kit) => (
+            {(products.length > 0 ? products : CATALOG_ARCHETYPES).slice(0, 4).map((kit) => (
               <article
                 key={kit.id}
                 className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] flex flex-col justify-between hover:border-[#0A0C10] transition-colors"

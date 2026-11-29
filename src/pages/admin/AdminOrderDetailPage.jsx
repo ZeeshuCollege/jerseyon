@@ -1,8 +1,15 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, LockKey } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowUpRight, LockKey } from '@phosphor-icons/react';
 import { supabase } from '../../lib/supabaseClient';
+import { hydrateDesignState } from '../../lib/designConfig';
 import { canExportProduction, REQUIRED_TEMPLATE_MISSING_MESSAGE } from '../../services/printExportService';
+
+const LazySnapshotCanvas = lazy(() =>
+  import('../../components/three/JerseyScrollCanvas').then((m) => ({
+    default: m.JerseyScrollCanvas,
+  }))
+);
 
 const STATUS_VALUES = [
   'new_enquiry',
@@ -65,6 +72,11 @@ export function AdminOrderDetailPage() {
     });
   }, [id]);
 
+  const hydratedSnapshot = useMemo(
+    () => (order?.design_snapshot_json ? hydrateDesignState(order.design_snapshot_json) : null),
+    [order]
+  );
+
   const handleSave = async (e) => {
     e.preventDefault();
     if (!supabase) return;
@@ -108,6 +120,9 @@ export function AdminOrderDetailPage() {
   }
 
   const exportReady = canExportProduction(null);
+  const logos = order.design_snapshot_json?.logos || [];
+  const previewFrontUrl = order.design_snapshot_json?.previewFrontUrl || null;
+  const previewBackUrl = order.design_snapshot_json?.previewBackUrl || null;
 
   return (
     <div className="space-y-6">
@@ -135,10 +150,10 @@ export function AdminOrderDetailPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Update Quote, Manual Payment & Production Status */}
+        {/* Left: Quote, Manual Payment & Status */}
         <form
           onSubmit={handleSave}
-          className="lg:col-span-6 bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-4"
+          className="lg:col-span-5 bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-4"
         >
           <h2 className="font-display text-2xl font-bold uppercase text-[#0A0C10] border-b border-[#DCDFE5] pb-2">
             Quote, Payment & Status
@@ -234,16 +249,27 @@ export function AdminOrderDetailPage() {
           </button>
         </form>
 
-        {/* Right: Immutable Design Snapshot & Sizes */}
-        <div className="lg:col-span-6 space-y-5">
+        {/* Right: Customer, 3D Snapshot, Logos & History */}
+        <div className="lg:col-span-7 space-y-5">
           <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-3">
             <h2 className="font-display text-2xl font-bold uppercase text-[#0A0C10]">
-              Customer & Size Breakdown
+              Customer, Address & Sizes
             </h2>
             <p className="text-sm">
               <strong>{order.customer_name}</strong> · {order.phone}
               {order.email ? ` · ${order.email}` : ''}
             </p>
+            {order.address_json && Object.keys(order.address_json).length > 0 && (
+              <p className="font-mono text-xs text-[#555B66]">
+                Address: {order.address_json.line1}, {order.address_json.city}{' '}
+                {order.address_json.postalCode}
+              </p>
+            )}
+            {order.notes && (
+              <p className="text-xs bg-[#F6F6F3] p-3 rounded-[4px] border border-[#DCDFE5]">
+                Notes: {order.notes}
+              </p>
+            )}
             {items.map((item) => (
               <pre
                 key={item.id}
@@ -258,11 +284,73 @@ export function AdminOrderDetailPage() {
             ))}
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-3">
+          {/* 3D & Saved Image Previews */}
+          <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-4">
             <h2 className="font-display text-2xl font-bold uppercase text-[#0A0C10]">
               Immutable Design Snapshot
             </h2>
-            <pre className="p-3 bg-[#0A0C10] text-[#E5E7EB] rounded-[4px] font-mono text-[11px] overflow-x-auto max-h-60">
+
+            {hydratedSnapshot && (
+              <div className="h-[280px] bg-[#0A0C10] rounded-[4px] overflow-hidden border border-[#232834]">
+                <Suspense
+                  fallback={
+                    <div className="w-full h-full flex items-center justify-center font-mono text-xs text-[#9CA3AF]">
+                      Loading Snapshot 3D...
+                    </div>
+                  }
+                >
+                  <LazySnapshotCanvas
+                    kitConfig={hydratedSnapshot}
+                    cameraTarget={{ rotY: -0.2, rotX: 0.05, zoom: 1, posX: 0 }}
+                    interactive
+                    backgroundHex="#0D1017"
+                  />
+                </Suspense>
+              </div>
+            )}
+
+            {(previewFrontUrl || previewBackUrl) && (
+              <div className="grid grid-cols-2 gap-3">
+                {previewFrontUrl && (
+                  <img
+                    src={previewFrontUrl}
+                    alt="Saved front preview"
+                    className="w-full h-36 object-contain bg-[#0A0C10] rounded-[4px]"
+                  />
+                )}
+                {previewBackUrl && (
+                  <img
+                    src={previewBackUrl}
+                    alt="Saved back preview"
+                    className="w-full h-36 object-contain bg-[#0A0C10] rounded-[4px]"
+                  />
+                )}
+              </div>
+            )}
+
+            {logos.length > 0 && (
+              <div className="space-y-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#555B66] block">
+                  Uploaded Logo Assets
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {logos.map((logo, idx) => (
+                    <a
+                      key={`${logo.id || idx}`}
+                      href={logo.assetUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] font-mono text-xs text-[#0047FF] hover:underline"
+                    >
+                      Logo #{idx + 1} ({logo.panel})
+                      <ArrowUpRight size={13} weight="bold" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <pre className="p-3 bg-[#0A0C10] text-[#E5E7EB] rounded-[4px] font-mono text-[11px] overflow-x-auto max-h-52">
               {JSON.stringify(order.design_snapshot_json, null, 2)}
             </pre>
           </div>

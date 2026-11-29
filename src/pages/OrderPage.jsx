@@ -7,7 +7,8 @@ import {
   Package,
   Warning,
 } from '@phosphor-icons/react';
-import { CATALOG_ARCHETYPES, SITE_META } from '../data/catalogData';
+import { SITE_META } from '../data/catalogData';
+import { useCatalogData } from '../hooks/useCatalogData';
 import {
   createImmutableSnapshot,
   loadLocalDesignByRef,
@@ -27,6 +28,8 @@ export function OrderPage() {
   const designRef = searchParams.get('design') || '';
   const templateSlug = searchParams.get('template') || 'match-pro-v1';
 
+  const { products } = useCatalogData();
+
   const savedDesign = useMemo(
     () => (designRef ? loadLocalDesignByRef(designRef) : null),
     [designRef]
@@ -34,10 +37,10 @@ export function OrderPage() {
 
   const selectedProduct = useMemo(
     () =>
-      CATALOG_ARCHETYPES.find(
+      products.find(
         (p) => p.slug === (savedDesign?.configJson?.productId || templateSlug)
-      ) || CATALOG_ARCHETYPES[0],
-    [savedDesign, templateSlug]
+      ) || products[0],
+    [products, savedDesign, templateSlug]
   );
 
   const [sizeBreakdown, setSizeBreakdown] = useState({

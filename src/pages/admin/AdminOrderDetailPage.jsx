@@ -238,12 +238,12 @@ export function AdminOrderDetailPage() {
             />
           </div>
 
-          {feedback && <p className="text-xs font-medium text-[#0F5246]">{feedback}</p>}
+          {feedback && <p className="text-xs font-medium text-[#111111]">{feedback}</p>}
 
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] cursor-pointer"
+            className="px-5 py-2.5 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold rounded-lg cursor-pointer"
           >
             {saving ? 'Saving...' : 'Update Order'}
           </button>

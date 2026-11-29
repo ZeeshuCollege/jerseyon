@@ -13,21 +13,21 @@
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --color-canvas: #FAFAFA;
+  --color-canvas: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F3F4F6;
-  --color-ink: #111827;
+  --color-surface-muted: #F4F5F7;
+  --color-ink: #111111;
   --color-ink-muted: #6B7280;
   --color-line: #E5E7EB;
-  --color-accent: #0F5246;
-  --color-accent-hover: #0B3E35;
+  --color-accent: #111111;
+  --color-focus: #2563EB;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FAFAFA;
-    color: #111827;
+    background-color: #FFFFFF;
+    color: #111111;
     scroll-behavior: smooth;
   }
 
@@ -38,7 +38,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #0F5246;
+    outline: 2px solid #2563EB;
     outline-offset: 2px;
   }
 }

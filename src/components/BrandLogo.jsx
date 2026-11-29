@@ -1,56 +1,32 @@
-export function BrandLogo({ variant = 'dark', size = 'md', showTag = false }) {
+export function BrandLogo({ variant = 'dark', size = 'md' }) {
   const isLightText = variant === 'light';
-  const primaryFill = isLightText ? '#FFFFFF' : '#111827';
-  const accentFill = '#0F5246';
+  const fill = isLightText ? '#FFFFFF' : '#111111';
 
   const dimensions =
     size === 'sm'
-      ? { box: 'w-7 h-7', text: 'text-lg', tag: 'text-[9px]' }
+      ? { icon: 'w-6 h-6', text: 'text-base' }
       : size === 'lg'
-        ? { box: 'w-10 h-10', text: 'text-2xl', tag: 'text-[10px]' }
-        : { box: 'w-8 h-8', text: 'text-xl', tag: 'text-[9px]' };
+        ? { icon: 'w-8 h-8', text: 'text-2xl' }
+        : { icon: 'w-7 h-7', text: 'text-xl' };
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-2 select-none">
+      {/* Dynamic slanted speed mark inspired by the JERSEYON showcase UI */}
       <svg
-        viewBox="0 0 40 40"
+        viewBox="0 0 36 28"
         fill="none"
         aria-hidden="true"
-        className={`${dimensions.box} shrink-0`}
+        className={`${dimensions.icon} shrink-0`}
       >
-        <rect
-          x="0.5"
-          y="0.5"
-          width="39"
-          height="39"
-          rx="6"
-          fill="#111827"
-          stroke={isLightText ? '#374151' : '#111827'}
-        />
-        <path
-          d="M11.5 8.5H19.5V25C19.5 28.59 16.59 31.5 13 31.5H9V26H12.8C13.52 26 14.1 25.42 14.1 24.7V8.5H11.5Z"
-          fill="#FFFFFF"
-        />
-        <path d="M22.2 8.5H31L26.1 21.5H20.6L22.2 8.5Z" fill={accentFill} />
-        <rect x="22.2" y="24.2" width="6.3" height="6.3" fill={accentFill} />
+        <path d="M7.5 3H13.5L8.2 25H2.2L7.5 3Z" fill={fill} />
+        <path d="M16.8 3H30.5L19.4 14L27.8 25H20.4L13.2 14L16.8 3Z" fill={fill} />
       </svg>
 
-      <span className="inline-flex flex-col leading-none">
-        <span
-          className={`font-display font-bold tracking-[0.06em] uppercase ${dimensions.text}`}
-          style={{ color: primaryFill }}
-        >
-          JERSEY<span style={{ color: accentFill }}>ON</span>
-        </span>
-        {showTag && (
-          <span
-            className={`font-mono uppercase tracking-[0.2em] mt-0.5 ${dimensions.tag} ${
-              isLightText ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
-            }`}
-          >
-            CUSTOM STUDIO
-          </span>
-        )}
+      <span
+        className={`font-sans font-extrabold italic tracking-tight uppercase leading-none ${dimensions.text}`}
+        style={{ color: fill }}
+      >
+        JERSEYON
       </span>
     </span>
   );

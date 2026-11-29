@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react';
 import { SCROLL_STORY_CHAPTERS } from '../data/catalogData';
 
 const LazyJerseyScrollCanvas = lazy(() =>
@@ -62,26 +62,26 @@ export function ScrollShowcaseTemplate() {
   return (
     <section
       aria-label="3D Jersey Scroll Showcase"
-      className="bg-[#FFFFFF] border-y border-[#E5E7EB]"
+      className="bg-[#F8F9FA] border-t border-[#E5E7EB]"
     >
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
-        <div className="max-w-[54ch] pb-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F5246] block mb-2">
-            How It Comes Together
-          </span>
-          <h2 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#111827] leading-[0.98]">
-            Scroll to Inspect Every Detail
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-20">
+        <div className="text-center max-w-xl mx-auto pb-10">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111827]">
+            Built From Every Angle
           </h2>
+          <p className="text-sm text-[#6B7280] mt-2">
+            Scroll through each layer of your custom jersey in real-time 3D.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Clean Sticky 3D Preview */}
+          {/* Sticky 3D Preview Card */}
           <div className="lg:col-span-6 lg:sticky lg:top-24">
-            <div className="border border-[#E5E7EB] bg-[#F3F4F6] rounded-[6px] overflow-hidden">
-              <div className="relative h-[360px] sm:h-[440px] lg:h-[500px] w-full">
+            <div className="border border-[#E5E7EB] bg-[#F4F5F7] rounded-2xl overflow-hidden">
+              <div className="relative h-[360px] sm:h-[440px] lg:h-[480px] w-full">
                 <Suspense
                   fallback={
-                    <div className="w-full h-full flex items-center justify-center text-xs font-medium text-[#6B7280]">
+                    <div className="w-full h-full flex items-center justify-center text-xs text-[#6B7280]">
                       Loading 3D Preview...
                     </div>
                   }
@@ -90,7 +90,7 @@ export function ScrollShowcaseTemplate() {
                     kitConfig={currentChapter.kitPreview}
                     cameraTarget={currentChapter.cameraTarget}
                     interactive={false}
-                    backgroundHex="#F3F4F6"
+                    backgroundHex="#F4F5F7"
                     reducedMotion={reducedMotion}
                   />
                 </Suspense>
@@ -104,10 +104,10 @@ export function ScrollShowcaseTemplate() {
                       key={chap.step}
                       type="button"
                       onClick={() => handleChapterJump(idx)}
-                      className={`py-3 px-3 text-left border-r last:border-r-0 border-[#E5E7EB] transition-colors cursor-pointer ${
+                      className={`py-3 px-3 text-center border-r last:border-r-0 border-[#E5E7EB] transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#0F5246] text-white'
-                          : 'bg-[#FFFFFF] text-[#6B7280] hover:bg-[#F9FAFB] hover:text-[#111827]'
+                          ? 'bg-[#111111] text-white'
+                          : 'bg-[#FFFFFF] text-[#6B7280] hover:text-[#111111]'
                       }`}
                     >
                       <span className="block text-[10px] font-mono">{chap.step}</span>
@@ -121,8 +121,8 @@ export function ScrollShowcaseTemplate() {
             </div>
           </div>
 
-          {/* Simple Editorial Steps */}
-          <div className="lg:col-span-6 space-y-5">
+          {/* Clean Story Steps */}
+          <div className="lg:col-span-6 space-y-4">
             {SCROLL_STORY_CHAPTERS.map((chapter, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -132,18 +132,14 @@ export function ScrollShowcaseTemplate() {
                     stepRefs.current[idx] = el;
                   }}
                   onClick={() => handleChapterJump(idx)}
-                  className={`p-6 sm:p-8 rounded-[6px] border transition-colors cursor-pointer ${
+                  className={`p-6 sm:p-7 rounded-2xl border transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#FFFFFF] border-[#0F5246]'
-                      : 'bg-[#FAFAFA] border-[#E5E7EB] hover:border-[#D1D5DB]'
+                      ? 'bg-[#FFFFFF] border-[#111111] shadow-xs'
+                      : 'bg-[#FFFFFF] border-[#E5E7EB] hover:border-[#D1D5DB]'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-4 mb-3">
-                    <span
-                      className={`text-xs font-semibold uppercase tracking-wider ${
-                        isActive ? 'text-[#0F5246]' : 'text-[#6B7280]'
-                      }`}
-                    >
+                  <div className="flex items-center justify-between gap-4 mb-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                       {chapter.step} · {chapter.tag}
                     </span>
 
@@ -155,38 +151,30 @@ export function ScrollShowcaseTemplate() {
                       ].map((swatch, sIdx) => (
                         <span
                           key={`${chapter.step}-${sIdx}`}
-                          className="w-4 h-4 rounded-[3px] border border-[#D1D5DB] inline-block"
+                          className="w-4 h-4 rounded-full border border-[#D1D5DB] inline-block"
                           style={{ backgroundColor: swatch }}
                         />
                       ))}
                     </div>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#111827] mb-2">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#111111] mb-2">
                     {chapter.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
+                  <p className="text-sm text-[#4B5563] leading-relaxed">
                     {chapter.description}
                   </p>
                 </article>
               );
             })}
 
-            <div className="p-6 sm:p-8 rounded-[6px] bg-[#111827] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-[#9CA3AF] mb-1">
-                  3D Customizer
-                </p>
-                <h3 className="font-display text-3xl font-bold uppercase tracking-tight">
-                  Start Designing Your Kit
-                </h3>
-              </div>
+            <div className="pt-2">
               <Link
                 to="/customize"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 bg-[#111111] hover:bg-[#262626] text-white text-sm font-semibold rounded-full transition-colors"
               >
-                Open Studio
-                <ArrowUpRight size={15} weight="bold" />
+                Open 3D Customizer
+                <ArrowRight size={15} weight="bold" />
               </Link>
             </div>
           </div>

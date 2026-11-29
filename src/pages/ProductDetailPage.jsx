@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Check, Ruler, SlidersHorizontal } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Drop, Feather, Wind } from '@phosphor-icons/react';
 import { useCatalogData } from '../hooks/useCatalogData';
 
 const LazyProductCanvas = lazy(() =>
@@ -9,33 +9,33 @@ const LazyProductCanvas = lazy(() =>
   }))
 );
 
-const REFERENCE_SIZING = [
-  { size: 'XS', chest: '36 in', length: '26.5 in' },
-  { size: 'S', chest: '38 in', length: '27.5 in' },
-  { size: 'M', chest: '40 in', length: '28.5 in' },
-  { size: 'L', chest: '42 in', length: '29.5 in' },
-  { size: 'XL', chest: '44 in', length: '30.5 in' },
-  { size: '2XL', chest: '46 in', length: '31.5 in' },
+const VIEWS = [
+  { id: 'front', label: 'Front', rotY: -0.15, rotX: 0.04 },
+  { id: 'back', label: 'Back', rotY: Math.PI - 0.15, rotX: 0.04 },
+  { id: 'left', label: 'Left', rotY: Math.PI / 2, rotX: 0.04 },
+  { id: 'right', label: 'Right', rotY: -Math.PI / 2, rotX: 0.04 },
 ];
+
+const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 
 export function ProductDetailPage() {
   const { slug } = useParams();
   const { products } = useCatalogData();
   const product = products.find((p) => p.slug === slug);
-  const [side, setSide] = useState('front');
+
+  const [selectedView, setSelectedView] = useState(VIEWS[0]);
+  const [selectedSize, setSelectedSize] = useState('M');
 
   if (!product) {
     return (
-      <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-8 text-center space-y-4">
-          <h1 className="font-display text-4xl font-bold uppercase text-[#111827]">
-            Jersey Not Found
-          </h1>
+      <div className="bg-[#FFFFFF] min-h-[calc(100dvh-64px)] flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full border border-[#E5E7EB] rounded-2xl p-8 text-center space-y-4">
+          <h1 className="text-3xl font-bold text-[#111111]">Jersey Not Found</h1>
           <Link
             to="/catalog"
-            className="inline-block px-5 py-2.5 bg-[#0F5246] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px]"
+            className="inline-block px-6 py-2.5 bg-[#111111] text-white text-xs font-semibold rounded-full"
           >
-            Back to Catalog
+            Back to Shop
           </Link>
         </div>
       </div>
@@ -43,37 +43,52 @@ export function ProductDetailPage() {
   }
 
   return (
-    <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] py-10 lg:py-14">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+    <div className="bg-[#FFFFFF] min-h-[calc(100dvh-64px)] py-8 lg:py-12">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
         <Link
           to="/catalog"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#6B7280] hover:text-[#111827]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#6B7280] hover:text-[#111111]"
         >
           <ArrowLeft size={14} weight="bold" />
-          Back to Catalog
+          Back to Collections
         </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 bg-[#F3F4F6] border border-[#E5E7EB] rounded-[6px] overflow-hidden">
-            <div className="px-4 py-3 bg-[#FFFFFF] border-b border-[#E5E7EB] flex items-center justify-between">
-              <span className="text-xs font-medium text-[#6B7280]">{product.name}</span>
-              <div className="inline-flex border border-[#E5E7EB] rounded-[4px] overflow-hidden">
-                {['front', 'back'].map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setSide(v)}
-                    className={`px-3 py-1 text-[11px] font-medium capitalize cursor-pointer ${
-                      side === v ? 'bg-[#0F5246] text-white' : 'bg-[#FFFFFF] text-[#4B5563]'
-                    }`}
-                  >
-                    {v}
-                  </button>
-                ))}
-              </div>
-            </div>
+        {/* 3-Column Product Detail matching JERSEYON UI */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left Vertical Thumbnail Column */}
+          <div className="lg:col-span-1 flex lg:flex-col gap-2.5 order-2 lg:order-1">
+            {VIEWS.map((view) => {
+              const active = selectedView.id === view.id;
+              return (
+                <button
+                  key={view.id}
+                  type="button"
+                  onClick={() => setSelectedView(view)}
+                  className={`flex-1 lg:flex-none p-2 rounded-xl border bg-[#F4F5F7] flex flex-col items-center gap-1 cursor-pointer transition-all ${
+                    active
+                      ? 'border-[#2563EB] ring-1 ring-[#2563EB]'
+                      : 'border-[#E5E7EB] hover:border-[#111111]'
+                  }`}
+                >
+                  <svg viewBox="0 0 40 36" className="w-8 h-8" aria-hidden="true">
+                    <polygon
+                      points="10,6 30,6 35,14 29,17 27,13 27,32 13,32 13,13 11,17 5,14"
+                      fill={product.presetConfig.body}
+                      stroke="#111111"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                  <span className="text-[10px] font-semibold text-[#4B5563]">
+                    {view.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-            <div className="h-[420px] sm:h-[460px] bg-[#F3F4F6]">
+          {/* Center Large 3D Garment Stage */}
+          <div className="lg:col-span-6 order-1 lg:order-2 bg-[#F4F5F7] rounded-2xl border border-[#E5E7EB] overflow-hidden">
+            <div className="h-[400px] sm:h-[500px] w-full">
               <Suspense
                 fallback={
                   <div className="w-full h-full flex items-center justify-center text-xs text-[#6B7280]">
@@ -90,115 +105,94 @@ export function ProductDetailPage() {
                     collarVariant:
                       product.collar === 'Crew Neck'
                         ? 'crew'
-                        : product.collar === 'Structured Collar'
+                        : product.collar === 'Polo Collar'
                           ? 'polo'
                           : 'v-neck',
                   }}
-                  cameraTarget={
-                    side === 'back'
-                      ? { rotY: Math.PI - 0.18, rotX: 0.04, zoom: 1.02, posX: 0 }
-                      : { rotY: -0.22, rotX: 0.05, zoom: 1.02, posX: 0 }
-                  }
+                  cameraTarget={{
+                    rotY: selectedView.rotY,
+                    rotX: selectedView.rotX,
+                    zoom: 1.04,
+                    posX: 0,
+                  }}
                   interactive={false}
-                  backgroundHex="#F3F4F6"
+                  backgroundHex="#F4F5F7"
                 />
               </Suspense>
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-6">
-            <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 sm:p-8 space-y-5">
-              <span className="inline-block text-xs font-medium px-2.5 py-0.5 bg-[#F3F4F6] text-[#4B5563] rounded-[4px]">
-                {product.category}
-              </span>
-
-              <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#111827]">
+          {/* Right Product Info Panel */}
+          <div className="lg:col-span-5 order-3 space-y-5">
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111111]">
                 {product.name}
               </h1>
+              <p className="text-base font-semibold text-[#111111] mt-1">
+                {product.minOrder} · {product.fabricWeight}
+              </p>
+            </div>
 
-              <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#E5E7EB]">
-                <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
-                    Fabric
-                  </span>
-                  <span className="text-sm font-semibold text-[#111827]">
-                    {product.fabricWeight}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
-                    Fit
-                  </span>
-                  <span className="text-sm font-semibold text-[#111827]">{product.cut}</span>
-                </div>
-                <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
-                    Collar
-                  </span>
-                  <span className="text-sm font-semibold text-[#111827]">{product.collar}</span>
-                </div>
-                <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
-                    Sleeves
-                  </span>
-                  <span className="text-sm font-semibold text-[#111827]">{product.sleeves}</span>
-                </div>
-              </div>
+            <p className="text-sm text-[#4B5563] leading-relaxed">
+              {product.description ||
+                'Engineered for matchday performance with breathable interlock panels and crisp sublimation clarity.'}
+            </p>
 
-              <ul className="space-y-2">
-                {product.highlights.map((h) => (
-                  <li key={h} className="flex items-center gap-2.5 text-sm text-[#374151]">
-                    <Check size={15} weight="bold" className="text-[#0F5246] shrink-0" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  to={`/customize?template=${product.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] transition-colors"
-                >
-                  <SlidersHorizontal size={15} weight="bold" />
-                  Customize in 3D
-                </Link>
-                <Link
-                  to={`/order?template=${product.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFFFFF] border border-[#D1D5DB] text-[#111827] hover:bg-[#F3F4F6] text-xs font-semibold uppercase tracking-wider rounded-[4px] transition-colors"
-                >
-                  Request Quote
-                  <ArrowUpRight size={14} weight="bold" />
-                </Link>
+            {/* Size Selector */}
+            <div className="space-y-2.5 pt-2">
+              <span className="block text-xs font-bold text-[#111111]">Size</span>
+              <div className="flex flex-wrap gap-2">
+                {SIZES.map((size) => {
+                  const active = selectedSize === size;
+                  return (
+                    <button
+                      key={size}
+                      type="button"
+                      onClick={() => setSelectedSize(size)}
+                      className={`w-12 h-10 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-[#111111] text-white border-[#111111]'
+                          : 'bg-[#FFFFFF] text-[#111111] border-[#D1D5DB] hover:border-[#111111]'
+                      }`}
+                    >
+                      {size}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 space-y-4">
-              <div className="flex items-center gap-2">
-                <Ruler size={18} weight="bold" className="text-[#0F5246]" />
-                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827]">
-                  Sizing Guide
-                </h2>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="border-b border-[#E5E7EB] text-[#6B7280]">
-                      <th className="py-2 pr-4">Size</th>
-                      <th className="py-2 pr-4">Chest</th>
-                      <th className="py-2">Length</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#F3F4F6]">
-                    {REFERENCE_SIZING.map((row) => (
-                      <tr key={row.size}>
-                        <td className="py-2 pr-4 font-semibold text-[#111827]">{row.size}</td>
-                        <td className="py-2 pr-4 text-[#4B5563]">{row.chest}</td>
-                        <td className="py-2 text-[#4B5563]">{row.length}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+            {/* Action Buttons */}
+            <div className="space-y-2.5 pt-2">
+              <Link
+                to={`/customize?template=${product.slug}`}
+                className="flex items-center justify-center gap-2 w-full py-3.5 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold rounded-lg transition-colors"
+              >
+                Customize in 3D
+                <ArrowRight size={14} weight="bold" />
+              </Link>
+              <Link
+                to={`/order?template=${product.slug}`}
+                className="flex items-center justify-center w-full py-3.5 bg-[#FFFFFF] hover:bg-[#F4F5F7] border border-[#D1D5DB] text-[#111111] text-xs font-semibold rounded-lg transition-colors"
+              >
+                Request Team Order
+              </Link>
+            </div>
+
+            {/* Bottom 3-Icon Spec Strip */}
+            <div className="pt-4 border-t border-[#E5E7EB] grid grid-cols-3 gap-2 text-[11px] font-medium text-[#4B5563]">
+              <span className="inline-flex items-center gap-1.5">
+                <Wind size={15} weight="regular" className="text-[#111111]" />
+                Breathable Fabric
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Feather size={15} weight="regular" className="text-[#111111]" />
+                Lightweight
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Drop size={15} weight="regular" className="text-[#111111]" />
+                Sweat-Wicking
+              </span>
             </div>
           </div>
         </div>

@@ -62,14 +62,14 @@ export function PolicyPage({ type = 'privacy' }) {
   const doc = POLICIES[type] || POLICIES.privacy;
 
   return (
-    <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] py-12 lg:py-16">
+    <div className="bg-[#FFFFFF] min-h-[calc(100dvh-64px)] py-12 lg:py-16">
       <div className="max-w-[860px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 sm:p-10 space-y-8">
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-6 sm:p-10 space-y-8">
           <div className="border-b border-[#E5E7EB] pb-6">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F5246] block mb-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] block mb-2">
               {doc.eyebrow}
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#111827]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111827]">
               {doc.title}
             </h1>
             <p className="text-xs text-[#6B7280] mt-2">{doc.updated}</p>
@@ -78,9 +78,7 @@ export function PolicyPage({ type = 'privacy' }) {
           <div className="space-y-6">
             {doc.sections.map((sec) => (
               <section key={sec.heading} className="space-y-2">
-                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827]">
-                  {sec.heading}
-                </h2>
+                <h2 className="text-xl font-bold text-[#111827]">{sec.heading}</h2>
                 <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
                   {sec.body}
                 </p>

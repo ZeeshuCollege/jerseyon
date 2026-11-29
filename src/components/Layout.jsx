@@ -1,12 +1,21 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { ArrowUpRight, List, X } from '@phosphor-icons/react';
+import {
+  InstagramLogo,
+  List,
+  MagnifyingGlass,
+  ShoppingBag,
+  User,
+  X,
+  XLogo,
+  YoutubeLogo,
+} from '@phosphor-icons/react';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/catalog', label: 'Catalog' },
-  { to: '/how-it-works', label: 'How It Works' },
+  { to: '/catalog', label: 'Shop' },
+  { to: '/customize', label: 'Customize' },
+  { to: '/how-it-works', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -14,10 +23,11 @@ export function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#FAFAFA] text-[#111827]">
-      <header className="sticky top-0 z-40 h-16 bg-[#FFFFFF] border-b border-[#E5E7EB]">
-        <div className="max-w-[1320px] mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
-          <Link to="/" aria-label="Jerseyon Home" className="shrink-0">
+    <div className="min-h-[100dvh] flex flex-col bg-[#FFFFFF] text-[#111111]">
+      {/* Clean Minimal Storefront Header */}
+      <header className="sticky top-0 z-40 h-16 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#EFEFF2]">
+        <div className="max-w-[1280px] mx-auto h-full px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+          <Link to="/" aria-label="JERSEYON Home" className="shrink-0">
             <BrandLogo variant="dark" size="md" />
           </Link>
 
@@ -26,12 +36,11 @@ export function Layout() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.end}
                 className={({ isActive }) =>
                   `text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'text-[#0F5246] font-semibold'
-                      : 'text-[#4B5563] hover:text-[#111827]'
+                      ? 'text-[#111111] font-semibold'
+                      : 'text-[#6B7280] hover:text-[#111111]'
                   }`
                 }
               >
@@ -40,13 +49,28 @@ export function Layout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          {/* Right Utility Icons matching the JERSEYON UI */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
-              to="/customize"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold tracking-wide rounded-[4px] transition-colors whitespace-nowrap active:scale-[0.98]"
+              to="/catalog"
+              aria-label="Browse Shop"
+              className="p-2 text-[#111111] hover:bg-[#F4F5F7] rounded-full transition-colors"
             >
-              Design Kit
-              <ArrowUpRight size={14} weight="bold" />
+              <MagnifyingGlass size={19} weight="regular" />
+            </Link>
+            <Link
+              to="/admin/login"
+              aria-label="Account and Admin"
+              className="p-2 text-[#111111] hover:bg-[#F4F5F7] rounded-full transition-colors"
+            >
+              <User size={19} weight="regular" />
+            </Link>
+            <Link
+              to="/order"
+              aria-label="Order Enquiry Bag"
+              className="p-2 text-[#111111] hover:bg-[#F4F5F7] rounded-full transition-colors"
+            >
+              <ShoppingBag size={19} weight="regular" />
             </Link>
 
             <button
@@ -54,9 +78,9 @@ export function Layout() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 border border-[#E5E7EB] rounded-[4px] bg-[#FFFFFF] text-[#111827] cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[#F4F5F7] text-[#111111] cursor-pointer"
             >
-              {mobileMenuOpen ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
+              {mobileMenuOpen ? <X size={19} weight="bold" /> : <List size={19} weight="bold" />}
             </button>
           </div>
         </div>
@@ -68,13 +92,12 @@ export function Layout() {
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  end={item.end}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `px-3 py-2.5 rounded-[4px] text-sm font-medium ${
+                    `px-3 py-2.5 rounded-lg text-sm font-medium ${
                       isActive
-                        ? 'bg-[#ECFDF5] text-[#0F5246] font-semibold'
-                        : 'text-[#111827] hover:bg-[#F3F4F6]'
+                        ? 'bg-[#F4F5F7] text-[#111111] font-semibold'
+                        : 'text-[#4B5563] hover:bg-[#F9FAFB]'
                     }`
                   }
                 >
@@ -82,14 +105,6 @@ export function Layout() {
                 </NavLink>
               ))}
             </nav>
-            <Link
-              to="/customize"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-[#0F5246] text-white text-xs font-semibold rounded-[4px]"
-            >
-              Design Kit
-              <ArrowUpRight size={14} weight="bold" />
-            </Link>
           </div>
         )}
       </header>
@@ -98,89 +113,57 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-[#F3F4F6] text-[#111827] border-t border-[#E5E7EB]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[#E5E7EB]">
-            <div className="space-y-3">
-              <BrandLogo variant="dark" size="md" showTag />
-              <p className="text-sm text-[#6B7280] leading-relaxed max-w-[30ch]">
-                Custom athletic teamwear designed in 3D and tailored for squad production.
-              </p>
-            </div>
+      {/* Dark Sleek JERSEYON Footer matching reference */}
+      <footer className="bg-[#111111] text-white">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-8 flex flex-col gap-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <BrandLogo variant="light" size="md" />
 
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] mb-3">
-                Storefront
-              </h2>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <Link to="/customize" className="text-[#374151] hover:text-[#0F5246]">
-                    3D Studio
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/catalog" className="text-[#374151] hover:text-[#0F5246]">
-                    Catalog
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/order" className="text-[#374151] hover:text-[#0F5246]">
-                    Order Enquiry
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/how-it-works" className="text-[#374151] hover:text-[#0F5246]">
-                    How It Works
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className="text-[#374151] hover:text-[#0F5246]">
-                    Contact
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            <p className="text-sm text-[#D1D5DB] font-medium">
+              Your Team. Your Design. Your Game.
+            </p>
 
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] mb-3">
-                Policies
-              </h2>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <Link to="/privacy" className="text-[#374151] hover:text-[#0F5246]">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/terms" className="text-[#374151] hover:text-[#0F5246]">
-                    Terms & Conditions
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/shipping-returns" className="text-[#374151] hover:text-[#0F5246]">
-                    Shipping & Returns
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280] mb-3">
-                Studio Admin
-              </h2>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <Link to="/admin/login" className="text-[#374151] hover:text-[#0F5246]">
-                    Admin Sign In
-                  </Link>
-                </li>
-              </ul>
+            <div className="flex items-center gap-3 text-[#D1D5DB]">
+              <Link
+                to="/contact"
+                aria-label="Instagram"
+                className="p-2 hover:text-white transition-colors"
+              >
+                <InstagramLogo size={18} weight="regular" />
+              </Link>
+              <Link
+                to="/contact"
+                aria-label="YouTube"
+                className="p-2 hover:text-white transition-colors"
+              >
+                <YoutubeLogo size={18} weight="regular" />
+              </Link>
+              <Link
+                to="/contact"
+                aria-label="X"
+                className="p-2 hover:text-white transition-colors"
+              >
+                <XLogo size={18} weight="regular" />
+              </Link>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6B7280]">
-            <span>© {new Date().getFullYear()} Jerseyon. All rights reserved.</span>
-            <span>Custom Teamwear Studio</span>
+          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+            <span>© {new Date().getFullYear()} JERSEYON. All rights reserved.</span>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link to="/privacy" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/terms" className="hover:text-white transition-colors">
+                Terms
+              </Link>
+              <Link to="/shipping-returns" className="hover:text-white transition-colors">
+                Shipping & Returns
+              </Link>
+              <Link to="/admin/login" className="hover:text-white transition-colors">
+                Admin
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

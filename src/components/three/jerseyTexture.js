@@ -27,21 +27,19 @@ function getCachedImage(url, onReady) {
 }
 
 function getContrastTextColor(hex) {
-  const clean = (hex || '#111827').replace('#', '');
+  const clean = (hex || '#111111').replace('#', '');
   const r = parseInt(clean.substring(0, 2), 16) || 0;
   const g = parseInt(clean.substring(2, 4), 16) || 0;
   const b = parseInt(clean.substring(4, 6), 16) || 0;
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.62 ? '#0A0C10' : '#FFFFFF';
+  return luminance > 0.62 ? '#111111' : '#FFFFFF';
 }
 
 function drawPattern(ctx, width, height, patternId, patternColor, baseColor) {
   ctx.fillStyle = baseColor;
   ctx.fillRect(0, 0, width, height);
 
-  if (!patternId || patternId === 'solid') {
-    return;
-  }
+  if (!patternId || patternId === 'solid') return;
 
   ctx.fillStyle = patternColor;
 
@@ -59,9 +57,18 @@ function drawPattern(ctx, width, height, patternId, patternColor, baseColor) {
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(width * 0.65, 0);
-    ctx.lineTo(width * 0.92, 0);
+    ctx.lineTo(width * 0.94, 0);
     ctx.lineTo(width * 0.25, height);
-    ctx.lineTo(-width * 0.02, height);
+    ctx.lineTo(-width * 0.04, height);
+    ctx.closePath();
+    ctx.fill();
+
+    // Secondary sharp velocity streak
+    ctx.beginPath();
+    ctx.moveTo(width * 0.85, height * 0.45);
+    ctx.lineTo(width, height * 0.35);
+    ctx.lineTo(width * 0.55, height);
+    ctx.lineTo(width * 0.42, height);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -79,6 +86,53 @@ function drawPattern(ctx, width, height, patternId, patternColor, baseColor) {
     ctx.lineTo(0, height * 0.36);
     ctx.closePath();
     ctx.fill();
+    ctx.restore();
+    return;
+  }
+
+  if (patternId === 'half-split') {
+    ctx.fillRect(width * 0.5, 0, width * 0.5, height);
+    return;
+  }
+
+  if (patternId === 'geometric-shards' || patternId === 'kinetic-shards') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, height * 0.1);
+    ctx.lineTo(width * 0.65, height * 0.38);
+    ctx.lineTo(0, height * 0.55);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(width, height * 0.48);
+    ctx.lineTo(width * 0.3, height * 0.78);
+    ctx.lineTo(width, height * 0.95);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+
+  if (patternId === 'hoops') {
+    const band = height / 9;
+    for (let i = 1; i < 9; i += 2) {
+      ctx.fillRect(0, i * band, width, band * 0.85);
+    }
+    return;
+  }
+
+  if (patternId === 'camo-grid') {
+    ctx.globalAlpha = 0.28;
+    const size = 48;
+    for (let y = 0; y < height; y += size) {
+      for (let x = 0; x < width; x += size) {
+        if (((x / size) + (y / size)) % 2 === 0) {
+          ctx.fillRect(x, y, size * 0.75, size * 0.75);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -105,16 +159,12 @@ function drawLogosForPanel(ctx, width, height, logos, side, onAsyncImageLoad) {
   }
 }
 
-/**
- * Generates front or back UV panel CanvasTexture for the 3D jersey.
- * Re-draws automatically when external logo images finish loading.
- */
 export function createPanelTexture({
   side = 'front',
-  bodyColor = '#F4F4F0',
-  patternId = 'solid',
-  patternColor = '#0F5246',
-  accentColor = '#0F5246',
+  bodyColor = '#111111',
+  patternId = 'diagonal-sash',
+  patternColor = '#FFFFFF',
+  accentColor = '#FFFFFF',
   playerName = 'JERSEYON',
   playerNumber = '10',
   sponsorText = '',
@@ -136,8 +186,7 @@ export function createPanelTexture({
     const ctx = canvas.getContext('2d');
     drawPattern(ctx, width, height, patternId, patternColor, bodyColor);
 
-    // Subtle flat knit grain lines (no gradients)
-    ctx.fillStyle = 'rgba(10, 12, 16, 0.035)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
     for (let y = 0; y < height; y += 8) {
       ctx.fillRect(0, y, width, 2);
     }
@@ -150,42 +199,52 @@ export function createPanelTexture({
       const hasFrontLogo = Array.isArray(logos) && logos.some((l) => l.panel === 'front' && l.assetUrl);
 
       if (!hasFrontLogo) {
-        // Default geometric Jerseyon chest mark when no custom logo uploaded
-        const crestX = width * 0.65;
-        const crestY = height * 0.24;
-        ctx.fillStyle = '#111827';
-        ctx.fillRect(crestX - 24, crestY - 24, 48, 48);
-        ctx.fillStyle = accentColor === '#111827' ? '#0F5246' : accentColor;
-        ctx.fillRect(crestX - 14, crestY - 14, 28, 10);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(crestX - 14, crestY + 2, 16, 12);
-      }
+        // Slanted J-mark chest emblem + JERSEYON text matching showcase jersey
+        const cx = width * 0.65;
+        const cy = height * 0.24;
+        ctx.fillStyle = inkColor;
+        ctx.beginPath();
+        ctx.moveTo(cx - 12, cy - 16);
+        ctx.lineTo(cx - 2, cy - 16);
+        ctx.lineTo(cx - 10, cy + 12);
+        ctx.lineTo(cx - 20, cy + 12);
+        ctx.closePath();
+        ctx.fill();
 
-      ctx.fillStyle = inkColor;
-      ctx.font = `700 18px ${fontFamily}`;
-      ctx.textAlign = 'center';
-      ctx.fillText('JERSEYON', width * 0.34, height * 0.255);
+        ctx.beginPath();
+        ctx.moveTo(cx + 2, cy - 16);
+        ctx.lineTo(cx + 20, cy - 16);
+        ctx.lineTo(cx + 6, cy - 2);
+        ctx.lineTo(cx + 16, cy + 12);
+        ctx.lineTo(cx + 6, cy + 12);
+        ctx.lineTo(cx - 4, cy - 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = `700 13px "Plus Jakarta Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('JERSEYON', cx, cy + 28);
+      }
 
       if (sponsorText && sponsorText.trim()) {
         ctx.fillStyle = inkColor;
         ctx.font = `700 32px ${fontFamily}`;
         ctx.textAlign = 'center';
-        ctx.fillText(sponsorText.trim().toUpperCase().slice(0, 18), width * 0.5, height * 0.44);
-      } else if (playerNumber) {
-        ctx.fillStyle = inkColor;
-        ctx.font = `700 84px ${fontFamily}`;
-        ctx.textAlign = 'center';
-        ctx.fillText(String(playerNumber).slice(0, 3), width * 0.5, height * 0.56);
+        ctx.fillText(sponsorText.trim().toUpperCase().slice(0, 18), width * 0.5, height * 0.46);
       }
+
+      // Subtle corner accent dot
+      ctx.fillStyle = accentColor || inkColor;
+      ctx.fillRect(width * 0.84, height * 0.88, 18, 4);
 
       drawLogosForPanel(ctx, width, height, logos, 'front', paint);
     } else {
       const safeName = (playerName || '').toUpperCase().slice(0, 14);
       const safeNum = (playerNumber || '').toUpperCase().slice(0, 3);
 
-      if (patternId === 'vertical-stripes') {
+      if (patternId === 'vertical-stripes' || patternId === 'diagonal-sash') {
         ctx.fillStyle = bodyColor;
-        ctx.fillRect(width * 0.14, height * 0.18, width * 0.72, height * 0.54);
+        ctx.fillRect(width * 0.16, height * 0.18, width * 0.68, height * 0.52);
       }
 
       ctx.fillStyle = inkColor;

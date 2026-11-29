@@ -86,21 +86,27 @@ export function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-[#111827]">
-          Orders
-        </h1>
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111]">
+            Orders Dashboard
+          </h1>
+          <p className="text-xs text-[#6B7280] mt-1">
+            Review enquiries, confirm quotes, and update production stages.
+          </p>
+        </div>
+
         <button
           type="button"
           onClick={() => exportOrdersCsv(filteredOrders)}
           disabled={filteredOrders.length === 0}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold rounded-lg disabled:opacity-40 cursor-pointer"
         >
           <DownloadSimple size={15} weight="bold" />
           Export CSV
         </button>
       </div>
 
-      {/* Summary Counts */}
+      {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'New Enquiries', value: counts.new_enquiry },
@@ -110,38 +116,34 @@ export function AdminOrdersPage() {
         ].map((card) => (
           <div
             key={card.label}
-            className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-4"
+            className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-5 text-center"
           >
-            <span className="block font-mono text-[10px] uppercase tracking-widest text-[#555B66]">
-              {card.label}
-            </span>
-            <span className="font-display text-4xl font-bold text-[#0A0C10]">
-              {card.value}
-            </span>
+            <span className="block text-2xl font-extrabold text-[#111111]">{card.value}</span>
+            <span className="block text-xs text-[#6B7280] mt-1">{card.label}</span>
           </div>
         ))}
       </div>
 
       {/* Filters */}
-      <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-4 flex flex-col sm:flex-row gap-3">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <MagnifyingGlass
             size={16}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#555B66]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7280]"
           />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by ref (JRS-...), phone, or customer name..."
-            className="w-full pl-9 pr-3 py-2 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+            placeholder="Search by ref (#JRS-...), phone, or customer name..."
+            className="w-full pl-9 pr-3 py-2 bg-[#F4F5F7] border border-[#E5E7EB] rounded-lg text-sm"
           />
         </div>
         <select
           aria-label="Filter by status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-xs font-mono uppercase"
+          className="px-3 py-2 bg-[#F4F5F7] border border-[#E5E7EB] rounded-lg text-xs font-medium capitalize"
         >
           {STATUS_OPTIONS.map((s) => (
             <option key={s} value={s}>
@@ -152,41 +154,47 @@ export function AdminOrdersPage() {
       </div>
 
       {/* Orders Table */}
-      <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] overflow-x-auto">
+      <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl overflow-x-auto">
         {loading ? (
-          <p className="p-6 font-mono text-xs text-[#555B66]">Loading orders...</p>
+          <p className="p-6 text-xs text-[#6B7280]">Loading orders...</p>
         ) : error ? (
-          <p className="p-6 text-xs text-[#E1261C]">{error}</p>
+          <p className="p-6 text-xs text-[#DC2626]">{error}</p>
         ) : filteredOrders.length === 0 ? (
-          <p className="p-6 text-sm text-[#555B66]">No matching orders found.</p>
+          <p className="p-6 text-sm text-[#6B7280]">No matching orders found.</p>
         ) : (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#DCDFE5] bg-[#F6F6F3] font-mono uppercase text-[#555B66]">
-                <th className="p-3.5">Ref</th>
-                <th className="p-3.5">Customer</th>
-                <th className="p-3.5">Phone</th>
-                <th className="p-3.5">Status</th>
-                <th className="p-3.5">Payment</th>
-                <th className="p-3.5">Total</th>
-                <th className="p-3.5">Action</th>
+              <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-[#6B7280]">
+                <th className="p-3.5 font-semibold">Ref</th>
+                <th className="p-3.5 font-semibold">Customer</th>
+                <th className="p-3.5 font-semibold">Phone</th>
+                <th className="p-3.5 font-semibold">Status</th>
+                <th className="p-3.5 font-semibold">Payment</th>
+                <th className="p-3.5 font-semibold">Total</th>
+                <th className="p-3.5 font-semibold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EAEAE4]">
+            <tbody className="divide-y divide-[#F3F4F6]">
               {filteredOrders.map((order) => (
-                <tr key={order.id} className="hover:bg-[#F6F6F3]">
-                  <td className="p-3.5 font-mono font-bold text-[#0A0C10]">{order.public_ref}</td>
+                <tr key={order.id} className="hover:bg-[#FAFAFA]">
+                  <td className="p-3.5 font-mono font-bold text-[#111111]">
+                    #{order.public_ref}
+                  </td>
                   <td className="p-3.5 font-medium">{order.customer_name}</td>
-                  <td className="p-3.5 font-mono">{order.phone}</td>
-                  <td className="p-3.5 font-mono uppercase">{order.status}</td>
-                  <td className="p-3.5 font-mono uppercase">{order.payment_status}</td>
+                  <td className="p-3.5">{order.phone}</td>
+                  <td className="p-3.5">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] text-[11px] font-medium capitalize">
+                      {order.status.replace(/_/g, ' ')}
+                    </span>
+                  </td>
+                  <td className="p-3.5 capitalize">{order.payment_status.replace(/_/g, ' ')}</td>
                   <td className="p-3.5 font-mono">{order.total}</td>
                   <td className="p-3.5">
                     <Link
                       to={`/admin/orders/${order.id}`}
-                      className="font-semibold text-[#0F5246] hover:underline uppercase"
+                      className="font-semibold text-[#2563EB] hover:underline"
                     >
-                      Inspect →
+                      View →
                     </Link>
                   </td>
                 </tr>

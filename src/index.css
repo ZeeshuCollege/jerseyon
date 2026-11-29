@@ -1,0 +1,70 @@
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-canvas: #F6F6F3;
+  --color-surface: #FFFFFF;
+  --color-ink: #0A0C10;
+  --color-ink-muted: #555B66;
+  --color-line: #DCDFE5;
+  --color-cobalt: #0047FF;
+  --color-cobalt-hover: #0039CC;
+  --color-signal: #FF3B1D;
+  --color-pitch: #0A0C10;
+  --color-pitch-card: #13161E;
+  --color-pitch-line: #232834;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F6F3;
+    color: #0A0C10;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #0047FF;
+    outline-offset: 2px;
+  }
+}
+
+/* Crisp technical micro-grid background (no gradients, flat architectural lines) */
+.bg-tech-grid {
+  background-color: #F6F6F3;
+  background-image:
+    linear-gradient(to right, rgba(10, 12, 16, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 12, 16, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-pitch-grid {
+  background-color: #0A0C10;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

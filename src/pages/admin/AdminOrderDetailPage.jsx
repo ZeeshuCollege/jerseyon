@@ -238,12 +238,12 @@ export function AdminOrderDetailPage() {
             />
           </div>
 
-          {feedback && <p className="font-mono text-xs text-[#0047FF]">{feedback}</p>}
+          {feedback && <p className="text-xs font-medium text-[#0F5246]">{feedback}</p>}
 
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 bg-[#0047FF] text-white text-xs font-bold uppercase tracking-wider rounded-[4px] cursor-pointer"
+            className="px-5 py-2.5 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] cursor-pointer"
           >
             {saving ? 'Saving...' : 'Update Order'}
           </button>
@@ -291,10 +291,10 @@ export function AdminOrderDetailPage() {
             </h2>
 
             {hydratedSnapshot && (
-              <div className="h-[280px] bg-[#0A0C10] rounded-[4px] overflow-hidden border border-[#232834]">
+              <div className="h-[280px] bg-[#F3F4F6] rounded-[4px] overflow-hidden border border-[#E5E7EB]">
                 <Suspense
                   fallback={
-                    <div className="w-full h-full flex items-center justify-center font-mono text-xs text-[#9CA3AF]">
+                    <div className="w-full h-full flex items-center justify-center text-xs text-[#6B7280]">
                       Loading Snapshot 3D...
                     </div>
                   }
@@ -303,7 +303,7 @@ export function AdminOrderDetailPage() {
                     kitConfig={hydratedSnapshot}
                     cameraTarget={{ rotY: -0.2, rotX: 0.05, zoom: 1, posX: 0 }}
                     interactive
-                    backgroundHex="#0D1017"
+                    backgroundHex="#F3F4F6"
                   />
                 </Suspense>
               </div>
@@ -340,7 +340,7 @@ export function AdminOrderDetailPage() {
                       href={logo.assetUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] font-mono text-xs text-[#0047FF] hover:underline"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F3F4F6] border border-[#E5E7EB] rounded-[4px] font-mono text-xs text-[#0F5246] hover:underline"
                     >
                       Logo #{idx + 1} ({logo.panel})
                       <ArrowUpRight size={13} weight="bold" />

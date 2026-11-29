@@ -17,11 +17,11 @@ export function JerseyStageMesh({
   const groupRef = useRef(null);
 
   const bodyColor = kitConfig.body || '#F4F4F0';
-  const sleeveColor = kitConfig.sleeves || '#10131A';
-  const collarColor = kitConfig.collar || '#0047FF';
-  const cuffColor = kitConfig.cuffs || '#0047FF';
+  const sleeveColor = kitConfig.sleeves || '#111827';
+  const collarColor = kitConfig.collar || '#0F5246';
+  const cuffColor = kitConfig.cuffs || '#0F5246';
   const patternId = kitConfig.patternId || 'solid';
-  const patternColor = kitConfig.patternColor || '#0047FF';
+  const patternColor = kitConfig.patternColor || '#0F5246';
   const playerName = kitConfig.name ?? kitConfig.playerName ?? 'JERSEYON';
   const playerNumber = kitConfig.number ?? kitConfig.playerNumber ?? '10';
   const sponsorText = kitConfig.sponsorText || '';

@@ -12,12 +12,12 @@ export function AdminLayout() {
   const { profile, signOut } = useAuth();
 
   return (
-    <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)]">
-      <div className="bg-[#0A0C10] text-white border-b border-[#232834]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)]">
+      <div className="bg-[#111827] text-white border-b border-[#1F2937]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-6">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9CA3AF]">
-              ADMIN CONSOLE
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+              Admin
             </span>
             <nav className="flex items-center gap-2">
               {ADMIN_TABS.map((tab) => (
@@ -26,10 +26,10 @@ export function AdminLayout() {
                   to={tab.to}
                   end={tab.end}
                   className={({ isActive }) =>
-                    `px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-[4px] ${
+                    `px-3 py-1.5 text-xs font-semibold rounded-[4px] ${
                       isActive
-                        ? 'bg-[#0047FF] text-white'
-                        : 'text-[#D1D5DB] hover:bg-[#171B26]'
+                        ? 'bg-[#0F5246] text-white'
+                        : 'text-[#D1D5DB] hover:bg-[#1F2937]'
                     }`
                   }
                 >

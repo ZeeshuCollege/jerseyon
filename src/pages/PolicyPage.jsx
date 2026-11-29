@@ -1,8 +1,8 @@
 const POLICIES = {
   privacy: {
-    eyebrow: 'LEGAL / PRIVACY',
+    eyebrow: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Phase 1 Foundation Policy',
+    updated: 'Jerseyon Storefront Policy',
     sections: [
       {
         heading: '1. Data We Collect',
@@ -13,15 +13,15 @@ const POLICIES = {
         body: 'Customer logos uploaded for jersey customization are stored strictly for previewing and producing your requested garments. Only permitted raster formats (PNG, JPG, WebP) are accepted.',
       },
       {
-        heading: '3. Order Confidentiality & Access Control',
+        heading: '3. Order Confidentiality',
         body: 'Customer order records and design snapshots are restricted to verified administrators. Public visitors cannot browse or query another customer’s orders.',
       },
     ],
   },
   terms: {
-    eyebrow: 'LEGAL / TERMS',
+    eyebrow: 'Legal',
     title: 'Terms & Conditions',
-    updated: 'Phase 1 Foundation Terms',
+    updated: 'Jerseyon Terms',
     sections: [
       {
         heading: '1. Custom Made-to-Order Products',
@@ -38,9 +38,9 @@ const POLICIES = {
     ],
   },
   shipping: {
-    eyebrow: 'LEGAL / FULFILLMENT',
+    eyebrow: 'Fulfillment',
     title: 'Shipping & Returns Policy',
-    updated: 'Phase 1 Fulfillment Policy',
+    updated: 'Jerseyon Fulfillment Policy',
     sections: [
       {
         heading: '1. Production Timeline',
@@ -52,7 +52,7 @@ const POLICIES = {
       },
       {
         heading: '3. Defective or Misprinted Items',
-        body: 'If delivered garments arrive with manufacturing defects or verifiable print errors deviating from your approved order snapshot, contact Jerseyon on WhatsApp with order reference and photos within 7 days of delivery for remediation.',
+        body: 'If delivered garments arrive with manufacturing defects or verifiable print errors deviating from your approved order snapshot, contact Jerseyon on WhatsApp with your order reference and photos within 7 days of delivery.',
       },
     ],
   },
@@ -62,26 +62,26 @@ export function PolicyPage({ type = 'privacy' }) {
   const doc = POLICIES[type] || POLICIES.privacy;
 
   return (
-    <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)] py-12 lg:py-16">
-      <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 sm:p-10 space-y-8">
-          <div className="border-b border-[#DCDFE5] pb-6">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0047FF] block mb-2">
+    <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] py-12 lg:py-16">
+      <div className="max-w-[860px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 sm:p-10 space-y-8">
+          <div className="border-b border-[#E5E7EB] pb-6">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0F5246] block mb-2">
               {doc.eyebrow}
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#0A0C10]">
+            <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#111827]">
               {doc.title}
             </h1>
-            <p className="font-mono text-xs text-[#555B66] mt-2">{doc.updated}</p>
+            <p className="text-xs text-[#6B7280] mt-2">{doc.updated}</p>
           </div>
 
           <div className="space-y-6">
             {doc.sections.map((sec) => (
               <section key={sec.heading} className="space-y-2">
-                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#0A0C10]">
+                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827]">
                   {sec.heading}
                 </h2>
-                <p className="text-sm sm:text-base text-[#454B57] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
                   {sec.body}
                 </p>
               </section>

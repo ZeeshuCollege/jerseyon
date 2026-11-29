@@ -10,7 +10,7 @@ export function AdminOptionsPage() {
     category: 'color',
     option_key: '',
     label: '',
-    hex: '#0047FF',
+    hex: '#0F5246',
   });
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export function AdminOptionsPage() {
 
     if (!error && data) {
       setOptions((prev) => [...prev, data]);
-      setNewOption({ category: 'color', option_key: '', label: '', hex: '#0047FF' });
+      setNewOption({ category: 'color', option_key: '', label: '', hex: '#0F5246' });
     }
   };
 
@@ -133,7 +133,7 @@ export function AdminOptionsPage() {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0047FF] text-white text-xs font-bold uppercase rounded-[4px] cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase rounded-[4px] cursor-pointer"
         >
           <Plus size={14} weight="bold" />
           Add Option
@@ -157,8 +157,8 @@ export function AdminOptionsPage() {
                 <button
                   type="button"
                   onClick={() => togglePattern(pat)}
-                  className={`px-3 py-1 font-mono text-[11px] uppercase rounded-[4px] cursor-pointer ${
-                    pat.active ? 'bg-[#0047FF] text-white' : 'bg-[#F6F6F3] text-[#555B66]'
+                  className={`px-3 py-1 text-[11px] font-semibold uppercase rounded-[4px] cursor-pointer ${
+                    pat.active ? 'bg-[#0F5246] text-white' : 'bg-[#F3F4F6] text-[#6B7280]'
                   }`}
                 >
                   {pat.active ? 'Active' : 'Hidden'}
@@ -184,8 +184,8 @@ export function AdminOptionsPage() {
                 <button
                   type="button"
                   onClick={() => toggleOption(opt)}
-                  className={`px-3 py-1 font-mono text-[11px] uppercase rounded-[4px] cursor-pointer ${
-                    opt.active ? 'bg-[#0047FF] text-white' : 'bg-[#F6F6F3] text-[#555B66]'
+                  className={`px-3 py-1 text-[11px] font-semibold uppercase rounded-[4px] cursor-pointer ${
+                    opt.active ? 'bg-[#0F5246] text-white' : 'bg-[#F3F4F6] text-[#6B7280]'
                   }`}
                 >
                   {opt.active ? 'Active' : 'Hidden'}

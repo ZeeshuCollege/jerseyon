@@ -86,14 +86,14 @@ export function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-[#0A0C10]">
-          Order Management
+        <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-[#111827]">
+          Orders
         </h1>
         <button
           type="button"
           onClick={() => exportOrdersCsv(filteredOrders)}
           disabled={filteredOrders.length === 0}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0A0C10] text-white text-xs font-bold uppercase tracking-wider rounded-[4px] disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] disabled:opacity-40 cursor-pointer"
         >
           <DownloadSimple size={15} weight="bold" />
           Export CSV
@@ -184,7 +184,7 @@ export function AdminOrdersPage() {
                   <td className="p-3.5">
                     <Link
                       to={`/admin/orders/${order.id}`}
-                      className="font-mono text-[#0047FF] hover:underline uppercase"
+                      className="font-semibold text-[#0F5246] hover:underline uppercase"
                     >
                       Inspect →
                     </Link>

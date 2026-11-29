@@ -22,9 +22,9 @@ export function JerseyGlbModel({
 
   useEffect(() => {
     const bodyColor = new THREE.Color(kitConfig.body || '#F4F4F0');
-    const sleeveColor = new THREE.Color(kitConfig.sleeves || '#10131A');
-    const collarColor = new THREE.Color(kitConfig.collar || '#0047FF');
-    const cuffColor = new THREE.Color(kitConfig.cuffs || '#0047FF');
+    const sleeveColor = new THREE.Color(kitConfig.sleeves || '#111827');
+    const collarColor = new THREE.Color(kitConfig.collar || '#0F5246');
+    const cuffColor = new THREE.Color(kitConfig.cuffs || '#0F5246');
 
     clonedScene.traverse((obj) => {
       if (!obj.isMesh || !obj.material) return;

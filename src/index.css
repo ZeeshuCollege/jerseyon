@@ -13,24 +13,21 @@
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --color-canvas: #F6F6F3;
+  --color-canvas: #FAFAFA;
   --color-surface: #FFFFFF;
-  --color-ink: #0A0C10;
-  --color-ink-muted: #555B66;
-  --color-line: #DCDFE5;
-  --color-cobalt: #0047FF;
-  --color-cobalt-hover: #0039CC;
-  --color-signal: #FF3B1D;
-  --color-pitch: #0A0C10;
-  --color-pitch-card: #13161E;
-  --color-pitch-line: #232834;
+  --color-surface-muted: #F3F4F6;
+  --color-ink: #111827;
+  --color-ink-muted: #6B7280;
+  --color-line: #E5E7EB;
+  --color-accent: #0F5246;
+  --color-accent-hover: #0B3E35;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F6F6F3;
-    color: #0A0C10;
+    background-color: #FAFAFA;
+    color: #111827;
     scroll-behavior: smooth;
   }
 
@@ -41,26 +38,9 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #0047FF;
+    outline: 2px solid #0F5246;
     outline-offset: 2px;
   }
-}
-
-/* Crisp technical micro-grid background (no gradients, flat architectural lines) */
-.bg-tech-grid {
-  background-color: #F6F6F3;
-  background-image:
-    linear-gradient(to right, rgba(10, 12, 16, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 12, 16, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.bg-pitch-grid {
-  background-color: #0A0C10;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {

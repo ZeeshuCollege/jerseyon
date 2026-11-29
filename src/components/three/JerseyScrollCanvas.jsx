@@ -36,12 +36,12 @@ class CanvasErrorBoundary extends Component {
 
 function StaticJerseyFallback({ kitConfig }) {
   const body = kitConfig?.body || '#F4F4F0';
-  const sleeves = kitConfig?.sleeves || '#10131A';
-  const collar = kitConfig?.collar || '#0047FF';
+  const sleeves = kitConfig?.sleeves || '#111827';
+  const collar = kitConfig?.collar || '#0F5246';
   const number = kitConfig?.number || kitConfig?.playerNumber || '10';
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#12151D] text-white">
+    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#F3F4F6] text-[#111827]">
       <svg
         viewBox="0 0 220 220"
         className="w-44 h-44 mb-3"
@@ -50,7 +50,7 @@ function StaticJerseyFallback({ kitConfig }) {
         <polygon
           points="55,40 165,40 185,85 155,100 148,78 148,190 72,190 72,78 65,100 35,85"
           fill={body}
-          stroke="#2A3040"
+          stroke="#D1D5DB"
           strokeWidth="2"
         />
         <polygon points="55,40 72,78 65,100 35,85" fill={sleeves} />
@@ -60,7 +60,7 @@ function StaticJerseyFallback({ kitConfig }) {
           x="110"
           y="132"
           textAnchor="middle"
-          fill={body === '#10131A' ? '#FFFFFF' : '#0A0C10'}
+          fill={body === '#10131A' || body === '#111827' ? '#FFFFFF' : '#111827'}
           fontSize="44"
           fontWeight="700"
           fontFamily="Barlow Condensed, sans-serif"
@@ -68,8 +68,8 @@ function StaticJerseyFallback({ kitConfig }) {
           {number}
         </text>
       </svg>
-      <p className="font-mono text-[11px] uppercase tracking-widest text-[#9CA3AF]">
-        WebGL Fallback Preview Active
+      <p className="text-xs font-medium text-[#6B7280]">
+        2D Preview Fallback
       </p>
     </div>
   );
@@ -81,7 +81,7 @@ export function JerseyScrollCanvas({
   interactive = false,
   controlsRef,
   onCanvasReady,
-  backgroundHex = '#0A0C10',
+  backgroundHex = '#F3F4F6',
   reducedMotion = false,
 }) {
   const [webglReady] = useState(() => hasWebGLSupport());
@@ -95,9 +95,9 @@ export function JerseyScrollCanvas({
     <CanvasErrorBoundary fallback={fallback}>
       <Suspense
         fallback={
-          <div className="w-full h-full flex items-center justify-center bg-[#0A0C10]">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#9CA3AF]">
-              Initializing 3D Stage...
+          <div className="w-full h-full flex items-center justify-center bg-[#F3F4F6]">
+            <span className="text-xs font-medium text-[#6B7280]">
+              Loading 3D Preview...
             </span>
           </div>
         }

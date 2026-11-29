@@ -27,7 +27,7 @@ function getCachedImage(url, onReady) {
 }
 
 function getContrastTextColor(hex) {
-  const clean = (hex || '#10131A').replace('#', '');
+  const clean = (hex || '#111827').replace('#', '');
   const r = parseInt(clean.substring(0, 2), 16) || 0;
   const g = parseInt(clean.substring(2, 4), 16) || 0;
   const b = parseInt(clean.substring(4, 6), 16) || 0;
@@ -113,8 +113,8 @@ export function createPanelTexture({
   side = 'front',
   bodyColor = '#F4F4F0',
   patternId = 'solid',
-  patternColor = '#0047FF',
-  accentColor = '#0047FF',
+  patternColor = '#0F5246',
+  accentColor = '#0F5246',
   playerName = 'JERSEYON',
   playerNumber = '10',
   sponsorText = '',
@@ -153,9 +153,9 @@ export function createPanelTexture({
         // Default geometric Jerseyon chest mark when no custom logo uploaded
         const crestX = width * 0.65;
         const crestY = height * 0.24;
-        ctx.fillStyle = '#0A0C10';
+        ctx.fillStyle = '#111827';
         ctx.fillRect(crestX - 24, crestY - 24, 48, 48);
-        ctx.fillStyle = accentColor === '#0A0C10' ? '#0047FF' : accentColor;
+        ctx.fillStyle = accentColor === '#111827' ? '#0F5246' : accentColor;
         ctx.fillRect(crestX - 14, crestY - 14, 28, 10);
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(crestX - 14, crestY + 2, 16, 12);

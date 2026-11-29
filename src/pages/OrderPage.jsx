@@ -5,7 +5,6 @@ import {
   ChatCircleDots,
   CheckCircle,
   Package,
-  Warning,
 } from '@phosphor-icons/react';
 import { SITE_META } from '../data/catalogData';
 import { useCatalogData } from '../hooks/useCatalogData';
@@ -27,7 +26,6 @@ export function OrderPage() {
   const [searchParams] = useSearchParams();
   const designRef = searchParams.get('design') || '';
   const templateSlug = searchParams.get('template') || 'match-pro-v1';
-
   const { products } = useCatalogData();
 
   const savedDesign = useMemo(
@@ -127,8 +125,7 @@ export function OrderPage() {
           mode: 'server',
         });
       } else {
-        // Local validation preview when Supabase Edge Function isn't configured yet
-        const previewRef = `JRS-LOCAL-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+        const previewRef = `JRS-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
         setOrderConfirmation({
           publicRef: previewRef,
           quantity: validation.totalQuantity,
@@ -153,39 +150,39 @@ export function OrderPage() {
     });
 
     return (
-      <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)] py-14">
-        <div className="max-w-[760px] mx-auto px-4 sm:px-6">
-          <div className="bg-[#FFFFFF] border border-[#0A0C10] rounded-[6px] p-8 sm:p-10 space-y-6">
+      <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] py-14">
+        <div className="max-w-[720px] mx-auto px-4 sm:px-6">
+          <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-8 sm:p-10 space-y-6">
             <div className="flex items-center gap-3">
-              <CheckCircle size={32} weight="bold" className="text-[#0047FF]" />
+              <CheckCircle size={32} weight="bold" className="text-[#0F5246]" />
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-widest text-[#0047FF] block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#0F5246] block">
                   {orderConfirmation.mode === 'server'
-                    ? 'ORDER ENQUIRY RECORDED'
-                    : 'VALIDATION PREVIEW (SUPABASE NOT CONNECTED)'}
+                    ? 'Enquiry Submitted'
+                    : 'Enquiry Preview Ready'}
                 </span>
-                <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-[#0A0C10]">
+                <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-[#111827]">
                   Ref: {orderConfirmation.publicRef}
                 </h1>
               </div>
             </div>
 
-            <div className="p-4 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] font-mono text-xs space-y-1.5">
+            <div className="p-4 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-xs space-y-1.5 text-[#374151]">
               <p>
-                <strong>KIT CUT:</strong> {selectedProduct.name}
+                <strong>Kit:</strong> {selectedProduct.name}
               </p>
               {designRef && (
                 <p>
-                  <strong>DESIGN REF:</strong> {designRef}
+                  <strong>Design Ref:</strong> {designRef}
                 </p>
               )}
               <p>
-                <strong>SIZES:</strong> {formatSizeSummary(sizeBreakdown)} (Total:{' '}
+                <strong>Sizes:</strong> {formatSizeSummary(sizeBreakdown)} (Total:{' '}
                 {orderConfirmation.quantity})
               </p>
               <p>
-                <strong>NEXT STEP:</strong> Admin confirms quote & sends manual UPI details.
-                Production begins only after payment verification.
+                <strong>Next Step:</strong> Quote & UPI payment details will be confirmed on
+                WhatsApp before production begins.
               </p>
             </div>
 
@@ -195,23 +192,23 @@ export function OrderPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#0047FF] hover:bg-[#0039CC] text-white text-xs font-bold uppercase tracking-[0.14em] rounded-[4px]"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px]"
                 >
                   <ChatCircleDots size={16} weight="bold" />
                   Continue on WhatsApp
                 </a>
               ) : (
-                <div className="p-3 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] font-mono text-xs text-[#555B66]">
-                  Configure <code>VITE_WHATSAPP_NUMBER</code> to launch prefilled WhatsApp
-                  handoff automatically.
+                <div className="p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-xs text-[#6B7280]">
+                  Set <code>VITE_WHATSAPP_NUMBER</code> in <code>.env.local</code> to enable
+                  direct WhatsApp handoff.
                 </div>
               )}
 
               <Link
                 to="/customize"
-                className="px-5 py-3 bg-[#FFFFFF] border border-[#0A0C10] text-[#0A0C10] text-xs font-bold uppercase tracking-[0.14em] rounded-[4px]"
+                className="px-5 py-3 bg-[#FFFFFF] border border-[#D1D5DB] text-[#111827] text-xs font-semibold uppercase tracking-wider rounded-[4px]"
               >
-                Back to 3D Studio
+                Back to Studio
               </Link>
             </div>
           </div>
@@ -221,50 +218,38 @@ export function OrderPage() {
   }
 
   return (
-    <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)] py-10 lg:py-14">
+    <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] py-10 lg:py-14">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <Link
           to="/customize"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#555B66] hover:text-[#0A0C10]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#6B7280] hover:text-[#111827]"
         >
           <ArrowLeft size={14} weight="bold" />
           Back to 3D Studio
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Form */}
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-8 bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 sm:p-8 space-y-6"
+            className="lg:col-span-8 bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 sm:p-8 space-y-6"
           >
-            <div className="border-b border-[#DCDFE5] pb-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0047FF] block">
-                ORDER ENQUIRY & SIZE BREAKDOWN
+            <div className="border-b border-[#E5E7EB] pb-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0F5246] block">
+                Order Enquiry
               </span>
-              <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-[#0A0C10]">
-                Submit Squad Order Details
+              <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-[#111827]">
+                Sizes & Contact Details
               </h1>
             </div>
 
-            {!isSupabaseConfigured() && (
-              <div className="p-3.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] flex items-start gap-2.5 text-xs text-[#555B66]">
-                <Warning size={16} weight="bold" className="text-[#0047FF] shrink-0 mt-0.5" />
-                <span>
-                  Supabase credentials are not set in <code>.env.local</code> yet. Submitting
-                  runs client validation and shows a dry-run confirmation preview.
-                </span>
-              </div>
-            )}
-
-            {/* Size Breakdown Grid */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0A0C10]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#111827]">
                   Size Breakdown *
                 </span>
-                <span className="font-mono text-xs font-bold text-[#0047FF]">
-                  Total Units: {totalQuantity}
+                <span className="text-xs font-semibold text-[#0F5246]">
+                  Total: {totalQuantity} pcs
                 </span>
               </div>
               <div className="grid grid-cols-4 sm:grid-cols-7 gap-2.5">
@@ -272,7 +257,7 @@ export function OrderPage() {
                   <div key={size} className="space-y-1">
                     <label
                       htmlFor={`size-${size}`}
-                      className="block font-mono text-[11px] font-bold text-center text-[#555B66]"
+                      className="block text-[11px] font-semibold text-center text-[#6B7280]"
                     >
                       {size}
                     </label>
@@ -283,43 +268,42 @@ export function OrderPage() {
                       max="5000"
                       value={sizeBreakdown[size]}
                       onChange={(e) => handleSizeChange(size, e.target.value)}
-                      className="w-full px-2 py-2 text-center font-mono text-sm font-bold bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px]"
+                      className="w-full px-2 py-2 text-center text-sm font-semibold bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px]"
                     />
                   </div>
                 ))}
               </div>
               {errors.sizeBreakdown && (
-                <p className="text-xs font-medium text-[#E1261C]">{errors.sizeBreakdown}</p>
+                <p className="text-xs font-medium text-[#DC2626]">{errors.sizeBreakdown}</p>
               )}
             </div>
 
-            {/* Customer Contact */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label
                   htmlFor="order-name"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                  className="block text-xs font-semibold text-[#111827]"
                 >
-                  Customer / Club Contact Name *
+                  Full Name / Club Contact *
                 </label>
                 <input
                   id="order-name"
                   type="text"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+                  className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                 />
                 {errors.customerName && (
-                  <p className="text-xs font-medium text-[#E1261C]">{errors.customerName}</p>
+                  <p className="text-xs font-medium text-[#DC2626]">{errors.customerName}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="order-phone"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                  className="block text-xs font-semibold text-[#111827]"
                 >
-                  WhatsApp Number (with country code) *
+                  WhatsApp Number *
                 </label>
                 <input
                   id="order-phone"
@@ -327,10 +311,10 @@ export function OrderPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+                  className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                 />
                 {errors.phone && (
-                  <p className="text-xs font-medium text-[#E1261C]">{errors.phone}</p>
+                  <p className="text-xs font-medium text-[#DC2626]">{errors.phone}</p>
                 )}
               </div>
             </div>
@@ -338,7 +322,7 @@ export function OrderPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="order-email"
-                className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                className="block text-xs font-semibold text-[#111827]"
               >
                 Email (Optional)
               </label>
@@ -347,23 +331,22 @@ export function OrderPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+                className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
               />
               {errors.email && (
-                <p className="text-xs font-medium text-[#E1261C]">{errors.email}</p>
+                <p className="text-xs font-medium text-[#DC2626]">{errors.email}</p>
               )}
             </div>
 
-            {/* Optional Delivery Quote Address */}
-            <div className="pt-2 border-t border-[#DCDFE5] space-y-4">
+            <div className="pt-2 border-t border-[#E5E7EB] space-y-4">
               <label className="inline-flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={requestDeliveryQuote}
                   onChange={(e) => setRequestDeliveryQuote(e.target.checked)}
-                  className="w-4 h-4 accent-[#0047FF]"
+                  className="w-4 h-4 accent-[#0F5246]"
                 />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0A0C10]">
+                <span className="text-xs font-semibold text-[#111827]">
                   Include Delivery Address for Shipping Quote
                 </span>
               </label>
@@ -373,7 +356,7 @@ export function OrderPage() {
                   <div className="sm:col-span-3 space-y-1">
                     <label
                       htmlFor="addr-line1"
-                      className="block text-xs font-semibold text-[#555B66]"
+                      className="block text-xs font-medium text-[#4B5563]"
                     >
                       Street Address *
                     </label>
@@ -382,16 +365,16 @@ export function OrderPage() {
                       type="text"
                       value={address.line1}
                       onChange={(e) => setAddress({ ...address, line1: e.target.value })}
-                      className="w-full px-3 py-2 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+                      className="w-full px-3 py-2 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                     />
                     {errors.addressLine1 && (
-                      <p className="text-xs text-[#E1261C]">{errors.addressLine1}</p>
+                      <p className="text-xs text-[#DC2626]">{errors.addressLine1}</p>
                     )}
                   </div>
                   <div className="sm:col-span-2 space-y-1">
                     <label
                       htmlFor="addr-city"
-                      className="block text-xs font-semibold text-[#555B66]"
+                      className="block text-xs font-medium text-[#4B5563]"
                     >
                       City *
                     </label>
@@ -400,16 +383,16 @@ export function OrderPage() {
                       type="text"
                       value={address.city}
                       onChange={(e) => setAddress({ ...address, city: e.target.value })}
-                      className="w-full px-3 py-2 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+                      className="w-full px-3 py-2 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                     />
                     {errors.addressCity && (
-                      <p className="text-xs text-[#E1261C]">{errors.addressCity}</p>
+                      <p className="text-xs text-[#DC2626]">{errors.addressCity}</p>
                     )}
                   </div>
                   <div className="space-y-1">
                     <label
                       htmlFor="addr-pin"
-                      className="block text-xs font-semibold text-[#555B66]"
+                      className="block text-xs font-medium text-[#4B5563]"
                     >
                       Postal Code
                     </label>
@@ -420,7 +403,7 @@ export function OrderPage() {
                       onChange={(e) =>
                         setAddress({ ...address, postalCode: e.target.value })
                       }
-                      className="w-full px-3 py-2 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+                      className="w-full px-3 py-2 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                     />
                   </div>
                 </div>
@@ -430,22 +413,22 @@ export function OrderPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="order-notes"
-                className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                className="block text-xs font-semibold text-[#111827]"
               >
-                Team Roster Notes / Deadline (Optional)
+                Notes (Optional)
               </label>
               <textarea
                 id="order-notes"
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Match deadline, goalkeeper kit notes, or individual player names/numbers..."
-                className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm"
+                placeholder="Match deadline, individual names/numbers, or special requests..."
+                className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
               />
             </div>
 
             {submitError && (
-              <p className="p-3 bg-[#FEF2F2] border border-[#E1261C] rounded-[4px] text-xs font-medium text-[#E1261C]">
+              <p className="p-3 bg-[#FEF2F2] border border-[#DC2626] rounded-[4px] text-xs font-medium text-[#DC2626]">
                 {submitError}
               </p>
             )}
@@ -453,18 +436,17 @@ export function OrderPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:w-auto px-7 py-3.5 bg-[#0047FF] hover:bg-[#0039CC] text-white text-xs font-bold uppercase tracking-[0.14em] rounded-[4px] cursor-pointer disabled:opacity-60"
+              className="w-full sm:w-auto px-7 py-3 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] cursor-pointer disabled:opacity-60"
             >
-              {submitting ? 'Submitting Enquiry...' : 'Submit Order Enquiry'}
+              {submitting ? 'Submitting...' : 'Submit Order Enquiry'}
             </button>
           </form>
 
-          {/* Right: Design Snapshot Summary */}
-          <aside className="lg:col-span-4 bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#DCDFE5] pb-3">
-              <Package size={18} weight="bold" className="text-[#0047FF]" />
-              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#0A0C10]">
-                Attached Design Snapshot
+          <aside className="lg:col-span-4 bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 space-y-4">
+            <div className="flex items-center gap-2 border-b border-[#E5E7EB] pb-3">
+              <Package size={18} weight="bold" className="text-[#0F5246]" />
+              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827]">
+                Design Summary
               </h2>
             </div>
 
@@ -472,26 +454,26 @@ export function OrderPage() {
               <img
                 src={savedDesign.previewFrontUrl}
                 alt="Saved 3D jersey front preview"
-                className="w-full h-48 object-contain bg-[#0A0C10] rounded-[4px] border border-[#DCDFE5]"
+                className="w-full h-48 object-contain bg-[#F3F4F6] rounded-[4px] border border-[#E5E7EB]"
               />
             )}
 
-            <div className="space-y-2 font-mono text-xs text-[#374151]">
+            <div className="space-y-2 text-xs text-[#374151]">
               <div className="flex justify-between">
-                <span className="text-[#555B66]">KIT CUT</span>
-                <span className="font-bold text-[#0A0C10]">{selectedProduct.name}</span>
+                <span className="text-[#6B7280]">Kit Cut</span>
+                <span className="font-semibold text-[#111827]">{selectedProduct.name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#555B66]">DESIGN REF</span>
-                <span className="font-bold text-[#0A0C10]">{designRef || 'UNSAVED CUT'}</span>
+                <span className="text-[#6B7280]">Design Ref</span>
+                <span className="font-semibold text-[#111827]">{designRef || 'Default'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#555B66]">QUANTITY</span>
-                <span className="font-bold text-[#0047FF]">{totalQuantity} pcs</span>
+                <span className="text-[#6B7280]">Quantity</span>
+                <span className="font-semibold text-[#0F5246]">{totalQuantity} pcs</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#555B66]">PAYMENT</span>
-                <span className="font-bold text-[#0A0C10]">Manual UPI on Quote</span>
+                <span className="text-[#6B7280]">Payment</span>
+                <span className="font-semibold text-[#111827]">Manual UPI on Quote</span>
               </div>
             </div>
           </aside>

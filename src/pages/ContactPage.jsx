@@ -23,7 +23,7 @@ export function ContactPage() {
       nextErrors.whatsapp = 'Please enter a valid WhatsApp number with country code.';
     }
     if (!form.message.trim()) {
-      nextErrors.message = 'Please share your kit idea, sport, or expected quantity.';
+      nextErrors.message = 'Please share your kit idea or expected quantity.';
     }
     return nextErrors;
   };
@@ -37,34 +37,31 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)] py-12 lg:py-16">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="pb-8 border-b border-[#DCDFE5] mb-10">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0047FF] block mb-2">
-            STUDIO CONTACT
+    <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] py-12 lg:py-16">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="pb-8 border-b border-[#E5E7EB] mb-10">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F5246] block mb-2">
+            Contact
           </span>
-          <h1 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-[#0A0C10]">
-            Talk to the Jerseyon Team
+          <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#111827]">
+            Talk to Jerseyon
           </h1>
-          <p className="text-sm sm:text-base text-[#555B66] mt-2 max-w-[52ch]">
-            Questions about squad sizing, crest artwork, or turnaround? Reach us directly or
-            leave your project brief below.
+          <p className="text-sm sm:text-base text-[#4B5563] mt-2 max-w-[50ch]">
+            Questions about team sizing, artwork, or delivery? Message us directly below.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Channels */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 space-y-3">
               <div className="flex items-center gap-2.5">
-                <ChatCircleDots size={20} weight="bold" className="text-[#0047FF]" />
-                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#0A0C10]">
-                  WhatsApp Direct
+                <ChatCircleDots size={20} weight="bold" className="text-[#0F5246]" />
+                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827]">
+                  WhatsApp
                 </h2>
               </div>
-              <p className="text-sm text-[#555B66] leading-relaxed">
-                Primary channel for quote confirmation, manual UPI verification details, and
-                production updates.
+              <p className="text-sm text-[#4B5563] leading-relaxed">
+                Fastest way to confirm quotes, sizing, and production updates.
               </p>
               {hasWhatsapp ? (
                 <a
@@ -73,46 +70,39 @@ export function ContactPage() {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0A0C10] hover:bg-[#0047FF] text-white text-xs font-bold uppercase tracking-wider rounded-[4px] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] transition-colors"
                 >
-                  Open WhatsApp Chat
+                  Open WhatsApp
                 </a>
               ) : (
-                <div className="p-3 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] font-mono text-xs text-[#555B66]">
-                  Set <code className="text-[#0A0C10]">VITE_WHATSAPP_NUMBER</code> in{' '}
-                  <code className="text-[#0A0C10]">.env.local</code> to activate live WhatsApp
-                  links.
+                <div className="p-3 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-xs text-[#6B7280]">
+                  Set <code>VITE_WHATSAPP_NUMBER</code> in <code>.env.local</code> to enable
+                  WhatsApp chat links.
                 </div>
               )}
             </div>
 
-            <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-3">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 space-y-2">
               <div className="flex items-center gap-2.5">
-                <EnvelopeSimple size={20} weight="bold" className="text-[#0047FF]" />
-                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#0A0C10]">
-                  Email Enquiries
+                <EnvelopeSimple size={20} weight="bold" className="text-[#0F5246]" />
+                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827]">
+                  Email
                 </h2>
               </div>
-              <p className="text-sm text-[#555B66]">
-                Automated transactional email (Resend) remains disabled until your verified
-                sending domain is connected.
-              </p>
-              <p className="font-mono text-xs text-[#0A0C10]">{SITE_META.supportEmail}</p>
+              <p className="text-sm text-[#4B5563]">{SITE_META.supportEmail}</p>
             </div>
           </div>
 
-          {/* Right Form */}
-          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 sm:p-8">
             {submitted ? (
               <div className="py-10 text-center space-y-4">
-                <CheckCircle size={40} weight="bold" className="text-[#0047FF] mx-auto" />
-                <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-[#0A0C10]">
-                  Enquiry Preview Validated
+                <CheckCircle size={40} weight="bold" className="text-[#0F5246] mx-auto" />
+                <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-[#111827]">
+                  Enquiry Validated
                 </h2>
-                <p className="text-sm text-[#555B66] max-w-[44ch] mx-auto">
-                  Your form passed client-side validation. In Phase 5, this submits directly
-                  to the server-validated Supabase Edge Function and generates an order
-                  reference.
+                <p className="text-sm text-[#4B5563] max-w-[42ch] mx-auto">
+                  Thanks for reaching out. For live kit orders with size breakdowns, use the
+                  3D Studio order form.
                 </p>
                 <button
                   type="button"
@@ -120,24 +110,22 @@ export function ContactPage() {
                     setSubmitted(false);
                     setForm({ name: '', whatsapp: '', email: '', teamSize: '', message: '' });
                   }}
-                  className="px-5 py-2.5 bg-[#0A0C10] text-white text-xs font-bold uppercase tracking-wider rounded-[4px] cursor-pointer"
+                  className="px-5 py-2.5 bg-[#111827] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] cursor-pointer"
                 >
-                  Send Another Enquiry
+                  Send Another Message
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="border-b border-[#DCDFE5] pb-4">
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#0A0C10]">
-                    Project Brief Form (Static Phase 1 Preview)
-                  </h2>
-                </div>
+                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827] border-b border-[#E5E7EB] pb-3">
+                  Send a Message
+                </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                      className="block text-xs font-semibold text-[#111827]"
                     >
                       Full Name *
                     </label>
@@ -146,17 +134,17 @@ export function ContactPage() {
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm text-[#0A0C10]"
+                      className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                     />
                     {errors.name && (
-                      <p className="text-xs font-medium text-[#E1261C]">{errors.name}</p>
+                      <p className="text-xs font-medium text-[#DC2626]">{errors.name}</p>
                     )}
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-whatsapp"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                      className="block text-xs font-semibold text-[#111827]"
                     >
                       WhatsApp Number *
                     </label>
@@ -166,10 +154,10 @@ export function ContactPage() {
                       value={form.whatsapp}
                       onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
                       placeholder="+91 98765 43210"
-                      className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm text-[#0A0C10]"
+                      className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                     />
                     {errors.whatsapp && (
-                      <p className="text-xs font-medium text-[#E1261C]">{errors.whatsapp}</p>
+                      <p className="text-xs font-medium text-[#DC2626]">{errors.whatsapp}</p>
                     )}
                   </div>
                 </div>
@@ -178,7 +166,7 @@ export function ContactPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                      className="block text-xs font-semibold text-[#111827]"
                     >
                       Email (Optional)
                     </label>
@@ -187,24 +175,24 @@ export function ContactPage() {
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm text-[#0A0C10]"
+                      className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-qty"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                      className="block text-xs font-semibold text-[#111827]"
                     >
-                      Estimated Kit Quantity
+                      Estimated Quantity
                     </label>
                     <input
                       id="contact-qty"
                       type="text"
                       value={form.teamSize}
                       onChange={(e) => setForm({ ...form, teamSize: e.target.value })}
-                      placeholder="e.g. 15 players"
-                      className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm text-[#0A0C10]"
+                      placeholder="e.g. 15 kits"
+                      className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                     />
                   </div>
                 </div>
@@ -212,28 +200,28 @@ export function ContactPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#0A0C10]"
+                    className="block text-xs font-semibold text-[#111827]"
                   >
-                    Kit Requirements *
+                    Message *
                   </label>
                   <textarea
                     id="contact-message"
                     rows={4}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px] text-sm text-[#0A0C10]"
+                    className="w-full px-3.5 py-2.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-[4px] text-sm"
                   />
                   {errors.message && (
-                    <p className="text-xs font-medium text-[#E1261C]">{errors.message}</p>
+                    <p className="text-xs font-medium text-[#DC2626]">{errors.message}</p>
                   )}
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0047FF] hover:bg-[#0039CC] text-white text-xs font-bold uppercase tracking-[0.14em] rounded-[4px] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] transition-colors cursor-pointer"
                 >
                   <PaperPlaneTilt size={15} weight="bold" />
-                  Validate Enquiry Preview
+                  Send Enquiry
                 </button>
               </form>
             )}

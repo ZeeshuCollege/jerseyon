@@ -90,7 +90,7 @@ export function AdminProductsPage() {
         <h1 className="font-display text-4xl font-bold uppercase text-[#0A0C10]">
           Products & 3D Models
         </h1>
-        {message && <span className="font-mono text-xs text-[#0047FF]">{message}</span>}
+        {message && <span className="text-xs font-medium text-[#0F5246]">{message}</span>}
       </div>
 
       {/* Add Product Form */}
@@ -161,7 +161,7 @@ export function AdminProductsPage() {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0047FF] text-white text-xs font-bold uppercase rounded-[4px] cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase rounded-[4px] cursor-pointer"
         >
           <Plus size={14} weight="bold" />
           Add Model
@@ -215,7 +215,7 @@ export function AdminProductsPage() {
                   type="checkbox"
                   checked={Boolean(product.active)}
                   onChange={(e) => updateLocal(product.id, 'active', e.target.checked)}
-                  className="w-4 h-4 accent-[#0047FF]"
+                  className="w-4 h-4 accent-[#0F5246]"
                 />
                 <span className="font-mono text-xs">Active</span>
               </div>
@@ -224,7 +224,7 @@ export function AdminProductsPage() {
                 <button
                   type="button"
                   onClick={() => handleUpdateProduct(product)}
-                  className="w-full px-4 py-2 bg-[#0A0C10] hover:bg-[#0047FF] text-white text-xs font-bold uppercase tracking-wider rounded-[4px] cursor-pointer"
+                  className="w-full px-4 py-2 bg-[#111827] hover:bg-[#0F5246] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] cursor-pointer"
                 >
                   Save
                 </button>

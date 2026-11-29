@@ -26,14 +26,14 @@ export function ProductDetailPage() {
 
   if (!product) {
     return (
-      <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-8 text-center space-y-4">
-          <h1 className="font-display text-4xl font-bold uppercase text-[#0A0C10]">
-            Kit Cut Not Found
+      <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-8 text-center space-y-4">
+          <h1 className="font-display text-4xl font-bold uppercase text-[#111827]">
+            Jersey Not Found
           </h1>
           <Link
             to="/catalog"
-            className="inline-block px-5 py-3 bg-[#0047FF] text-white text-xs font-bold uppercase tracking-wider rounded-[4px]"
+            className="inline-block px-5 py-2.5 bg-[#0F5246] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px]"
           >
             Back to Catalog
           </Link>
@@ -43,31 +43,28 @@ export function ProductDetailPage() {
   }
 
   return (
-    <div className="bg-[#F6F6F3] min-h-[calc(100dvh-68px)] py-10 lg:py-14">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+    <div className="bg-[#FAFAFA] min-h-[calc(100dvh-64px)] py-10 lg:py-14">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <Link
           to="/catalog"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#555B66] hover:text-[#0A0C10]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#6B7280] hover:text-[#111827]"
         >
           <ArrowLeft size={14} weight="bold" />
-          All Jersey Archetypes
+          Back to Catalog
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left 3D Preview */}
-          <div className="lg:col-span-6 bg-[#0A0C10] border border-[#0A0C10] rounded-[6px] overflow-hidden">
-            <div className="px-4 py-3 bg-[#11141C] border-b border-[#232834] flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#D1D5DB]">
-                {product.name} — 3D CUT PREVIEW
-              </span>
-              <div className="inline-flex border border-[#272D3B] rounded-[4px] overflow-hidden">
+          <div className="lg:col-span-6 bg-[#F3F4F6] border border-[#E5E7EB] rounded-[6px] overflow-hidden">
+            <div className="px-4 py-3 bg-[#FFFFFF] border-b border-[#E5E7EB] flex items-center justify-between">
+              <span className="text-xs font-medium text-[#6B7280]">{product.name}</span>
+              <div className="inline-flex border border-[#E5E7EB] rounded-[4px] overflow-hidden">
                 {['front', 'back'].map((v) => (
                   <button
                     key={v}
                     type="button"
                     onClick={() => setSide(v)}
-                    className={`px-3 py-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer ${
-                      side === v ? 'bg-[#0047FF] text-white' : 'bg-[#13161E] text-[#9CA3AF]'
+                    className={`px-3 py-1 text-[11px] font-medium capitalize cursor-pointer ${
+                      side === v ? 'bg-[#0F5246] text-white' : 'bg-[#FFFFFF] text-[#4B5563]'
                     }`}
                   >
                     {v}
@@ -76,11 +73,11 @@ export function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="h-[420px] sm:h-[480px] bg-pitch-grid">
+            <div className="h-[420px] sm:h-[460px] bg-[#F3F4F6]">
               <Suspense
                 fallback={
-                  <div className="w-full h-full flex items-center justify-center font-mono text-xs text-[#9CA3AF]">
-                    Loading 3D Cut...
+                  <div className="w-full h-full flex items-center justify-center text-xs text-[#6B7280]">
+                    Loading 3D Preview...
                   </div>
                 }
               >
@@ -103,56 +100,55 @@ export function ProductDetailPage() {
                       : { rotY: -0.22, rotX: 0.05, zoom: 1.02, posX: 0 }
                   }
                   interactive={false}
-                  backgroundHex="#0D1017"
+                  backgroundHex="#F3F4F6"
                 />
               </Suspense>
             </div>
           </div>
 
-          {/* Right Specifications */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 sm:p-8 space-y-5">
-              <span className="inline-block font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 bg-[#F6F6F3] border border-[#DCDFE5] rounded-[4px]">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 sm:p-8 space-y-5">
+              <span className="inline-block text-xs font-medium px-2.5 py-0.5 bg-[#F3F4F6] text-[#4B5563] rounded-[4px]">
                 {product.category}
               </span>
 
-              <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#0A0C10]">
+              <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#111827]">
                 {product.name}
               </h1>
 
-              <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#DCDFE5]">
+              <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#E5E7EB]">
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-widest text-[#555B66]">
-                    FABRIC SPEC
+                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
+                    Fabric
                   </span>
-                  <span className="text-sm font-semibold text-[#0A0C10]">
+                  <span className="text-sm font-semibold text-[#111827]">
                     {product.fabricWeight}
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-widest text-[#555B66]">
-                    SILHOUETTE
+                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
+                    Fit
                   </span>
-                  <span className="text-sm font-semibold text-[#0A0C10]">{product.cut}</span>
+                  <span className="text-sm font-semibold text-[#111827]">{product.cut}</span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-widest text-[#555B66]">
-                    COLLAR
+                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
+                    Collar
                   </span>
-                  <span className="text-sm font-semibold text-[#0A0C10]">{product.collar}</span>
+                  <span className="text-sm font-semibold text-[#111827]">{product.collar}</span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-widest text-[#555B66]">
-                    SLEEVES
+                  <span className="block text-[11px] uppercase tracking-wider text-[#6B7280]">
+                    Sleeves
                   </span>
-                  <span className="text-sm font-semibold text-[#0A0C10]">{product.sleeves}</span>
+                  <span className="text-sm font-semibold text-[#111827]">{product.sleeves}</span>
                 </div>
               </div>
 
               <ul className="space-y-2">
                 {product.highlights.map((h) => (
                   <li key={h} className="flex items-center gap-2.5 text-sm text-[#374151]">
-                    <Check size={16} weight="bold" className="text-[#0047FF] shrink-0" />
+                    <Check size={15} weight="bold" className="text-[#0F5246] shrink-0" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -161,44 +157,43 @@ export function ProductDetailPage() {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   to={`/customize?template=${product.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0047FF] hover:bg-[#0039CC] text-white text-xs font-bold uppercase tracking-[0.14em] rounded-[4px] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F5246] hover:bg-[#0B3E35] text-white text-xs font-semibold uppercase tracking-wider rounded-[4px] transition-colors"
                 >
-                  <SlidersHorizontal size={16} weight="bold" />
-                  Customize in 3D Studio
+                  <SlidersHorizontal size={15} weight="bold" />
+                  Customize in 3D
                 </Link>
                 <Link
                   to={`/order?template=${product.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#FFFFFF] border border-[#0A0C10] text-[#0A0C10] hover:bg-[#F6F6F3] text-xs font-bold uppercase tracking-[0.14em] rounded-[4px] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFFFFF] border border-[#D1D5DB] text-[#111827] hover:bg-[#F3F4F6] text-xs font-semibold uppercase tracking-wider rounded-[4px] transition-colors"
                 >
-                  Request Squad Quote
-                  <ArrowUpRight size={15} weight="bold" />
+                  Request Quote
+                  <ArrowUpRight size={14} weight="bold" />
                 </Link>
               </div>
             </div>
 
-            {/* Reference Size Chart */}
-            <div className="bg-[#FFFFFF] border border-[#DCDFE5] rounded-[6px] p-6 space-y-4">
+            <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-[6px] p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <Ruler size={18} weight="bold" className="text-[#0047FF]" />
-                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#0A0C10]">
-                  Standard Sizing Reference
+                <Ruler size={18} weight="bold" className="text-[#0F5246]" />
+                <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111827]">
+                  Sizing Guide
                 </h2>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left font-mono text-xs border-collapse">
+                <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#DCDFE5] text-[#555B66]">
-                      <th className="py-2 pr-4">SIZE</th>
-                      <th className="py-2 pr-4">CHEST</th>
-                      <th className="py-2">LENGTH</th>
+                    <tr className="border-b border-[#E5E7EB] text-[#6B7280]">
+                      <th className="py-2 pr-4">Size</th>
+                      <th className="py-2 pr-4">Chest</th>
+                      <th className="py-2">Length</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EAEAE4]">
+                  <tbody className="divide-y divide-[#F3F4F6]">
                     {REFERENCE_SIZING.map((row) => (
                       <tr key={row.size}>
-                        <td className="py-2 pr-4 font-bold text-[#0A0C10]">{row.size}</td>
-                        <td className="py-2 pr-4 text-[#374151]">{row.chest}</td>
-                        <td className="py-2 text-[#374151]">{row.length}</td>
+                        <td className="py-2 pr-4 font-semibold text-[#111827]">{row.size}</td>
+                        <td className="py-2 pr-4 text-[#4B5563]">{row.chest}</td>
+                        <td className="py-2 text-[#4B5563]">{row.length}</td>
                       </tr>
                     ))}
                   </tbody>

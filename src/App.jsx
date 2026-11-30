@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+  import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedAdminRoute } from './components/ProtectedAdminRoute';

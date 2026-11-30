@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Drop, Feather, Wind } from '@phosphor-icons/react';
 import { useCatalogData } from '../hooks/useCatalogData';
+import { JerseyModelSnapshot } from '../components/three/JerseyModelSnapshot';
 
 const LazyProductCanvas = lazy(() =>
   import('../components/three/JerseyScrollCanvas').then((m) => ({
@@ -70,14 +71,18 @@ export function ProductDetailPage() {
                       : 'border-[#E5E7EB] hover:border-[#111111]'
                   }`}
                 >
-                  <svg viewBox="0 0 40 36" className="w-8 h-8" aria-hidden="true">
-                    <polygon
-                      points="10,6 30,6 35,14 29,17 27,13 27,32 13,32 13,13 11,17 5,14"
-                      fill={product.presetConfig.body}
-                      stroke="#111111"
-                      strokeWidth="1.5"
+                  <div className="w-10 h-10">
+                    <JerseyModelSnapshot
+                      kitConfig={{
+                        ...product.presetConfig,
+                        modelGlbUrl: product.model_glb_url,
+                      }}
+                      rotY={view.rotY}
+                      rotX={view.rotX}
+                      alt={`${product.name} ${view.label}`}
+                      className="w-full h-full object-contain"
                     />
-                  </svg>
+                  </div>
                   <span className="text-[10px] font-semibold text-[#4B5563]">
                     {view.label}
                   </span>

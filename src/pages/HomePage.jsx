@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react';
 import { useCatalogData } from '../hooks/useCatalogData';
 import { ScrollShowcaseTemplate } from '../components/ScrollShowcaseTemplate';
+import { JerseyModelSnapshot } from '../components/three/JerseyModelSnapshot';
 
 const LazyHeroCanvas = lazy(() =>
   import('../components/three/JerseyScrollCanvas').then((m) => ({
@@ -188,42 +189,15 @@ export function HomePage() {
                       />
                     </button>
 
-                    <Link to={`/catalog/${kit.slug}`} className="block">
-                      <svg viewBox="0 0 180 150" className="w-36 h-36" aria-hidden="true">
-                        <polygon
-                          points="45,25 135,25 155,60 130,72 124,54 124,132 56,132 56,54 50,72 25,60"
-                          fill={kit.presetConfig.body}
-                          stroke="#111111"
-                          strokeWidth="2"
-                        />
-                        <polygon
-                          points="45,25 56,54 50,72 25,60"
-                          fill={kit.presetConfig.sleeves}
-                          stroke="#111111"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="135,25 124,54 130,72 155,60"
-                          fill={kit.presetConfig.sleeves}
-                          stroke="#111111"
-                          strokeWidth="1.5"
-                        />
-                        <polygon
-                          points="72,25 90,42 108,25"
-                          fill={kit.presetConfig.collar}
-                        />
-                        <text
-                          x="90"
-                          y="98"
-                          textAnchor="middle"
-                          fill={kit.presetConfig.body === '#111111' ? '#FFFFFF' : '#111111'}
-                          fontSize="28"
-                          fontWeight="700"
-                          fontFamily="Barlow Condensed, sans-serif"
-                        >
-                          {kit.presetConfig.playerNumber}
-                        </text>
-                      </svg>
+                    <Link to={`/catalog/${kit.slug}`} className="block w-full h-full">
+                      <JerseyModelSnapshot
+                        kitConfig={{
+                          ...kit.presetConfig,
+                          modelGlbUrl: kit.model_glb_url,
+                        }}
+                        alt={kit.name}
+                        className="w-full h-full object-contain"
+                      />
                     </Link>
                   </div>
 

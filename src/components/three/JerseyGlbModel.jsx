@@ -1,63 +1,55 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useGLTF } from '@react-three/drei';
-import * as THREE from 'three';
+import { DEFAULT_JERSEY_GLB_URL } from '../../data/catalogData';
+import {
+  applyJerseyCustomizationToScene,
+  normalizeGlbScene,
+  updateSceneUniforms,
+} from './jerseyGlbMaterial';
+
+useGLTF.preload(DEFAULT_JERSEY_GLB_URL);
 
 /**
- * Phase 3 GLB Model Loader:
- * Loads a Blender-authored .glb jersey model and maps customization colors/textures
- * onto named mesh/material regions:
- * body_front, body_back, sleeve_left, sleeve_right, collar, cuff_left, cuff_right, side_panels.
+ * Loads the GLB jersey model (defaults to /models/torso-3d-blueprint.glb),
+ * auto-centers & scales it, and binds dynamic colors + front/back CanvasTextures.
  */
 export function JerseyGlbModel({
-  modelUrl,
+  modelUrl = DEFAULT_JERSEY_GLB_URL,
   kitConfig,
   frontTexture,
   backTexture,
 }) {
   const gltf = useGLTF(modelUrl);
+  const setupDoneRef = useRef(false);
 
   const clonedScene = useMemo(() => {
-    return gltf.scene.clone(true);
+    const clone = gltf.scene.clone(true);
+    normalizeGlbScene(clone, 2.1);
+    return clone;
   }, [gltf.scene]);
 
   useEffect(() => {
-    const bodyColor = new THREE.Color(kitConfig.body || '#F4F4F0');
-    const sleeveColor = new THREE.Color(kitConfig.sleeves || '#111827');
-    const collarColor = new THREE.Color(kitConfig.collar || '#0F5246');
-    const cuffColor = new THREE.Color(kitConfig.cuffs || '#0F5246');
-
-    clonedScene.traverse((obj) => {
-      if (!obj.isMesh || !obj.material) return;
-      const mat = obj.material.clone();
-      const regionName = `${obj.name || ''} ${mat.name || ''}`.toLowerCase();
-
-      if (regionName.includes('body_front')) {
-        mat.map = frontTexture;
-        mat.color.set('#FFFFFF');
-      } else if (regionName.includes('body_back')) {
-        mat.map = backTexture;
-        mat.color.set('#FFFFFF');
-      } else if (regionName.includes('sleeve')) {
-        mat.color.copy(sleeveColor);
-      } else if (regionName.includes('cuff')) {
-        mat.color.copy(cuffColor);
-      } else if (regionName.includes('collar') || regionName.includes('side_panel')) {
-        mat.color.copy(collarColor);
-      } else {
-        mat.color.copy(bodyColor);
-      }
-
-      mat.needsUpdate = true;
-      obj.material = mat;
+    setupDoneRef.current = false;
+    const dispose = applyJerseyCustomizationToScene({
+      sceneRoot: clonedScene,
+      kitConfig,
+      frontTexture,
+      backTexture,
     });
+    setupDoneRef.current = true;
+    return dispose;
+    // Only rebuild cloned materials when clonedScene changes; uniform updates run below
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clonedScene]);
 
-    return () => {
-      clonedScene.traverse((obj) => {
-        if (obj.isMesh && obj.material) {
-          obj.material.dispose();
-        }
-      });
-    };
+  useEffect(() => {
+    if (!setupDoneRef.current) return;
+    updateSceneUniforms({
+      sceneRoot: clonedScene,
+      kitConfig,
+      frontTexture,
+      backTexture,
+    });
   }, [clonedScene, kitConfig, frontTexture, backTexture]);
 
   return <primitive object={clonedScene} />;

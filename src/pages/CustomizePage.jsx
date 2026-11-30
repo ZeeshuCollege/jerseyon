@@ -14,6 +14,7 @@ import {
 } from '@phosphor-icons/react';
 import { CATALOG_ARCHETYPES } from '../data/catalogData';
 import { useCatalogData } from '../hooks/useCatalogData';
+import { JerseyModelSnapshot } from '../components/three/JerseyModelSnapshot';
 import {
   hydrateDesignState,
   loadLocalDesignByRef,
@@ -862,14 +863,18 @@ export function CustomizePage() {
                         : 'border-[#E5E7EB] hover:border-[#111111]'
                     }`}
                   >
-                    <svg viewBox="0 0 40 36" className="w-7 h-7" aria-hidden="true">
-                      <polygon
-                        points="10,6 30,6 35,14 29,17 27,13 27,32 13,32 13,13 11,17 5,14"
-                        fill={design.body}
-                        stroke="#111111"
-                        strokeWidth="1.5"
+                    <div className="w-10 h-10">
+                      <JerseyModelSnapshot
+                        kitConfig={{
+                          ...design,
+                          modelGlbUrl: activeProduct?.model_glb_url,
+                        }}
+                        rotY={side === 'back' ? Math.PI : 0}
+                        rotX={0.04}
+                        alt={`${side} view`}
+                        className="w-full h-full object-contain"
                       />
-                    </svg>
+                    </div>
                     <span className="text-[10px] font-semibold capitalize text-[#111111]">
                       {side}
                     </span>

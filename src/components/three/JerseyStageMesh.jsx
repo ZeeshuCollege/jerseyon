@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { DEFAULT_JERSEY_GLB_URL } from '../../data/catalogData';
 import { createPanelTexture } from './jerseyTexture';
 import { JerseyGlbModel } from './JerseyGlbModel';
 
 /**
- * Renders either the real Blender GLB model (when kitConfig.modelGlbUrl is provided)
- * or the clearly labelled temporary placeholder 3D jersey mesh group.
+ * Renders the 3D jersey stage using Torso 3D Blueprint GLB by default
+ * (or any custom product model_glb_url when provided).
  */
 export function JerseyStageMesh({
   kitConfig = {},
@@ -28,9 +29,7 @@ export function JerseyStageMesh({
   const textFont = kitConfig.textFont || 'Barlow Condensed';
   const textColor = kitConfig.textColor || 'auto';
   const logos = kitConfig.logos || [];
-  const sleeveVariant = kitConfig.sleeveVariant || 'short-sleeve';
-  const collarVariant = kitConfig.collarVariant || 'v-neck';
-  const modelGlbUrl = kitConfig.modelGlbUrl || null;
+  const modelGlbUrl = kitConfig.modelGlbUrl || DEFAULT_JERSEY_GLB_URL;
 
   const logosSignature = JSON.stringify(logos);
 
@@ -150,112 +149,20 @@ export function JerseyStageMesh({
     groupRef.current.scale.setScalar(nextScale);
   });
 
-  if (modelGlbUrl) {
-    return (
-      <group ref={groupRef} name="jersey_glb_root" position={[0, -0.05, 0]}>
-        <JerseyGlbModel
-          modelUrl={modelGlbUrl}
-          kitConfig={kitConfig}
-          frontTexture={frontTexture}
-          backTexture={backTexture}
-        />
-      </group>
-    );
-  }
-
-  const isLongSleeve = sleeveVariant === 'long-sleeve';
-  const sleeveLength = isLongSleeve ? 1.08 : 0.56;
-  const sleeveOffsetX = isLongSleeve ? 1.06 : 0.88;
-  const sleeveOffsetY = isLongSleeve ? 0.24 : 0.44;
-  const cuffOffsetX = isLongSleeve ? 1.42 : 1.08;
-  const cuffOffsetY = isLongSleeve ? -0.1 : 0.28;
-
   return (
-    <group ref={groupRef} name="jersey_placeholder_root" position={[0, -0.05, 0]}>
-      <mesh name="fabric_base" castShadow receiveShadow position={[0, 0, 0]}>
-        <boxGeometry args={[1.18, 1.56, 0.34]} />
-        <meshStandardMaterial color={bodyColor} roughness={0.78} metalness={0.04} />
-      </mesh>
-
-      <mesh name="shoulder_yoke" castShadow position={[0, 0.72, 0]}>
-        <boxGeometry args={[1.28, 0.24, 0.32]} />
-        <meshStandardMaterial color={bodyColor} roughness={0.78} metalness={0.04} />
-      </mesh>
-
-      <mesh name="body_front" position={[0, 0.02, 0.175]}>
-        <planeGeometry args={[1.14, 1.5]} />
-        <meshStandardMaterial map={frontTexture} roughness={0.72} metalness={0.05} />
-      </mesh>
-
-      <mesh name="body_back" position={[0, 0.02, -0.175]} rotation={[0, Math.PI, 0]}>
-        <planeGeometry args={[1.14, 1.5]} />
-        <meshStandardMaterial map={backTexture} roughness={0.72} metalness={0.05} />
-      </mesh>
-
-      <mesh name="side_panel_left" position={[-0.6, -0.04, 0]}>
-        <boxGeometry args={[0.05, 1.42, 0.28]} />
-        <meshStandardMaterial color={collarColor} roughness={0.68} />
-      </mesh>
-      <mesh name="side_panel_right" position={[0.6, -0.04, 0]}>
-        <boxGeometry args={[0.05, 1.42, 0.28]} />
-        <meshStandardMaterial color={collarColor} roughness={0.68} />
-      </mesh>
-
-      <mesh
-        name="sleeve_left"
-        castShadow
-        position={[-sleeveOffsetX, sleeveOffsetY, 0]}
-        rotation={[0, 0, 0.72]}
-      >
-        <cylinderGeometry args={[0.17, 0.21, sleeveLength, 16]} />
-        <meshStandardMaterial color={sleeveColor} roughness={0.76} />
-      </mesh>
-
-      <mesh
-        name="sleeve_right"
-        castShadow
-        position={[sleeveOffsetX, sleeveOffsetY, 0]}
-        rotation={[0, 0, -0.72]}
-      >
-        <cylinderGeometry args={[0.17, 0.21, sleeveLength, 16]} />
-        <meshStandardMaterial color={sleeveColor} roughness={0.76} />
-      </mesh>
-
-      <mesh
-        name="cuff_left"
-        position={[-cuffOffsetX, cuffOffsetY, 0]}
-        rotation={[0, 0, 0.72]}
-      >
-        <cylinderGeometry args={[0.176, 0.178, 0.09, 16]} />
-        <meshStandardMaterial color={cuffColor} roughness={0.62} />
-      </mesh>
-      <mesh
-        name="cuff_right"
-        position={[cuffOffsetX, cuffOffsetY, 0]}
-        rotation={[0, 0, -0.72]}
-      >
-        <cylinderGeometry args={[0.176, 0.178, 0.09, 16]} />
-        <meshStandardMaterial color={cuffColor} roughness={0.62} />
-      </mesh>
-
-      <mesh name="collar" position={[0, 0.87, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry
-          args={[
-            collarVariant === 'polo' ? 0.26 : 0.24,
-            collarVariant === 'polo' ? 0.075 : 0.055,
-            12,
-            24,
-          ]}
-        />
-        <meshStandardMaterial color={collarColor} roughness={0.62} />
-      </mesh>
-
-      {collarVariant === 'v-neck' && (
-        <mesh name="collar_v_insert" position={[0, 0.79, 0.178]} rotation={[0, 0, Math.PI / 4]}>
-          <boxGeometry args={[0.16, 0.16, 0.02]} />
-          <meshStandardMaterial color={collarColor} roughness={0.6} />
-        </mesh>
-      )}
+    <group ref={groupRef} name="jersey_glb_root" position={[0, -0.04, 0]}>
+      <JerseyGlbModel
+        modelUrl={modelGlbUrl}
+        kitConfig={{
+          ...kitConfig,
+          body: bodyColor,
+          sleeves: sleeveColor,
+          collar: collarColor,
+          cuffs: cuffColor,
+        }}
+        frontTexture={frontTexture}
+        backTexture={backTexture}
+      />
     </group>
   );
 }

@@ -1,6 +1,6 @@
 -- Starter catalog seed matching JERSEYON UI collections (base_price left at 0 for manual quote workflow)
 
-insert into public.products (name, slug, description, category, fabric_weight, base_price, active, model_version)
+insert into public.products (name, slug, description, category, fabric_weight, base_price, active, model_glb_url, model_version)
 values
   (
     'ProFlex Jersey',
@@ -10,6 +10,7 @@ values
     '155 GSM Interlock Micro-Mesh',
     0,
     true,
+    '/models/torso-3d-blueprint.glb',
     'v1'
   ),
   (
@@ -20,6 +21,7 @@ values
     '160 GSM Aero Dry-Fit',
     0,
     true,
+    '/models/torso-3d-blueprint.glb',
     'v1'
   ),
   (
@@ -30,6 +32,7 @@ values
     '150 GSM Cool-Mesh',
     0,
     true,
+    '/models/torso-3d-blueprint.glb',
     'v1'
   ),
   (
@@ -40,6 +43,7 @@ values
     '165 GSM Pin-Dot Poly',
     0,
     true,
+    '/models/torso-3d-blueprint.glb',
     'v1'
   )
 on conflict (slug) do nothing;

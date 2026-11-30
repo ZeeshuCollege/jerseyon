@@ -1,3 +1,5 @@
+export const DEFAULT_JERSEY_GLB_URL = '/models/torso-3d-blueprint.glb';
+
 export const SITE_META = {
   brandName: 'JERSEYON',
   tagline: 'Your Team. Your Design. Your Jersey.',
@@ -51,6 +53,7 @@ export const CATALOG_ARCHETYPES = [
     sleeves: 'Short Sleeve',
     fabricWeight: '155 GSM Interlock Micro-Mesh',
     minOrder: 'Custom Quote',
+    model_glb_url: DEFAULT_JERSEY_GLB_URL,
     description:
       'Engineered for performance. Designed for you. The ProFlex Jersey blends comfort with style, making it ideal for both the pitch and street.',
     presetConfig: {
@@ -75,6 +78,7 @@ export const CATALOG_ARCHETYPES = [
     sleeves: 'Short Sleeve',
     fabricWeight: '160 GSM Aero Dry-Fit',
     minOrder: 'Custom Quote',
+    model_glb_url: DEFAULT_JERSEY_GLB_URL,
     description:
       'Built for high-tempo matchdays with full-panel breathability and bold diagonal contrast graphics.',
     presetConfig: {
@@ -99,6 +103,7 @@ export const CATALOG_ARCHETYPES = [
     sleeves: 'Short Sleeve',
     fabricWeight: '150 GSM Cool-Mesh',
     minOrder: 'Custom Quote',
+    model_glb_url: DEFAULT_JERSEY_GLB_URL,
     description:
       'Crisp white canvas framed with gold architectural sash lines for clubs seeking understated authority.',
     presetConfig: {
@@ -123,6 +128,7 @@ export const CATALOG_ARCHETYPES = [
     sleeves: 'Long Sleeve',
     fabricWeight: '165 GSM Pin-Dot Poly',
     minOrder: 'Custom Quote',
+    model_glb_url: DEFAULT_JERSEY_GLB_URL,
     description:
       'Bold crimson and black graphic geometry designed to stand out under stadium lights.',
     presetConfig: {

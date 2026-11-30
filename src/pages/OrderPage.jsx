@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react';
 import { SITE_META } from '../data/catalogData';
 import { useCatalogData } from '../hooks/useCatalogData';
+import { JerseyModelSnapshot } from '../components/three/JerseyModelSnapshot';
 import {
   createImmutableSnapshot,
   loadLocalDesignByRef,
@@ -447,14 +448,14 @@ export function OrderPage() {
                     className="w-full h-full object-contain"
                   />
                 ) : (
-                  <svg viewBox="0 0 40 36" className="w-9 h-9" aria-hidden="true">
-                    <polygon
-                      points="10,6 30,6 35,14 29,17 27,13 27,32 13,32 13,13 11,17 5,14"
-                      fill={selectedProduct?.presetConfig?.body || '#111111'}
-                      stroke="#111111"
-                      strokeWidth="1.5"
-                    />
-                  </svg>
+                  <JerseyModelSnapshot
+                    kitConfig={{
+                      ...selectedProduct?.presetConfig,
+                      modelGlbUrl: selectedProduct?.model_glb_url,
+                    }}
+                    alt={selectedProduct?.name || 'Jersey preview'}
+                    className="w-full h-full object-contain"
+                  />
                 )}
               </div>
               <div className="min-w-0">

@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 
 /**
- * Centers and scales a cloned GLTF scene uniformly to targetHeight,
- * returning the local bounds of the primary geometry for shader region projection.
+ * Centers and scales a cloned GLTF scene uniformly to targetHeight.
  */
 export function normalizeGlbScene(sceneRoot, targetHeight = 2.1) {
   const rawBox = new THREE.Box3().setFromObject(sceneRoot);
@@ -25,9 +24,13 @@ export function normalizeGlbScene(sceneRoot, targetHeight = 2.1) {
   return { rawBox, rawSize, rawCenter };
 }
 
+function computeInnerLiningColor(bodyColor) {
+  return bodyColor.clone().multiplyScalar(0.62).lerp(new THREE.Color('#22242A'), 0.3);
+}
+
 /**
  * Applies either multi-mesh named-region materials or unified object-space
- * region projection (body, sleeves, collar, cuffs, front/back textures) onto a GLB scene.
+ * region projection (outer shell + hollow inner_lining) onto a GLB scene.
  */
 export function applyJerseyCustomizationToScene({
   sceneRoot,
@@ -60,21 +63,35 @@ export function applyJerseyCustomizationToScene({
   const disposables = [];
 
   for (const mesh of meshes) {
+    const matName = `${mesh.name || ''} ${mesh.material?.name || ''}`.toLowerCase();
+
+    // Dedicated inner lining material for hollow jersey interior
+    if (matName.includes('inner_lining')) {
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: computeInnerLiningColor(bodyColor),
+        roughness: 0.92,
+        metalness: 0.0,
+        side: THREE.FrontSide,
+      });
+      mesh.userData.isInnerLining = true;
+      mesh.material = innerMat;
+      disposables.push(innerMat);
+      continue;
+    }
+
     if (hasExplicitRegions) {
       const mat = mesh.material.clone();
-      const regionName = `${mesh.name || ''} ${mat.name || ''}`.toLowerCase();
-
-      if (regionName.includes('body_front')) {
+      if (matName.includes('body_front')) {
         mat.map = frontTexture;
         mat.color.set('#FFFFFF');
-      } else if (regionName.includes('body_back')) {
+      } else if (matName.includes('body_back')) {
         mat.map = backTexture;
         mat.color.set('#FFFFFF');
-      } else if (regionName.includes('sleeve')) {
+      } else if (matName.includes('sleeve')) {
         mat.color.copy(sleeveColor);
-      } else if (regionName.includes('cuff')) {
+      } else if (matName.includes('cuff')) {
         mat.color.copy(cuffColor);
-      } else if (regionName.includes('collar') || regionName.includes('side_panel')) {
+      } else if (matName.includes('collar') || matName.includes('side_panel')) {
         mat.color.copy(collarColor);
       } else {
         mat.color.copy(bodyColor);
@@ -86,13 +103,14 @@ export function applyJerseyCustomizationToScene({
       continue;
     }
 
-    // Unified single-mesh GLB (such as Tripo Torso 3D Blueprint):
-    // Compute local geometry bounds so regions map cleanly in object space.
+    // Outer shell of hollow/unified GLB: map body, sleeves, collar, cuffs, and front/back graphics
     mesh.geometry.computeBoundingBox();
-    const geomBox = mesh.geometry.boundingBox || new THREE.Box3(
-      new THREE.Vector3(-0.5, 0, -0.25),
-      new THREE.Vector3(0.5, 1, 0.25)
-    );
+    const geomBox =
+      mesh.geometry.boundingBox ||
+      new THREE.Box3(
+        new THREE.Vector3(-0.5, 0, -0.25),
+        new THREE.Vector3(0.5, 1, 0.25)
+      );
     const geomSize = new THREE.Vector3();
     const geomCenter = new THREE.Vector3();
     geomBox.getSize(geomSize);
@@ -101,6 +119,7 @@ export function applyJerseyCustomizationToScene({
     const mat = mesh.material.clone();
     mat.roughness = 0.78;
     mat.metalness = 0.04;
+    mat.side = THREE.FrontSide;
     mat.color.set('#FFFFFF');
 
     const uniforms = {
@@ -116,7 +135,7 @@ export function applyJerseyCustomizationToScene({
     };
 
     mat.userData.jerseyUniforms = uniforms;
-    mat.customProgramCacheKey = () => 'jerseyon-torso-region-v1';
+    mat.customProgramCacheKey = () => 'jerseyon-torso-hollow-v2';
 
     mat.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, uniforms);
@@ -152,7 +171,7 @@ varying vec3 vJerseyObjPos;`
           '#include <map_fragment>',
           `#include <map_fragment>
 float bakeLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-float fabricShade = mix(0.84, 1.06, clamp(bakeLuma * 1.45, 0.0, 1.0));
+float fabricShade = mix(0.86, 1.06, clamp(bakeLuma * 1.4, 0.0, 1.0));
 
 vec3 jSize = max(uBoundsSize, vec3(0.001));
 float nx = (vJerseyObjPos.x - uBoundsCenter.x) / (jSize.x * 0.5);
@@ -162,9 +181,12 @@ float nz = (vJerseyObjPos.z - uBoundsCenter.z) / (jSize.z * 0.5);
 float absX = abs(nx);
 vec3 regionColor = uBodyColor;
 
+bool isCollarBack = (ny > 0.90 && absX < 0.27 && nz < 0.15);
+bool isCollarFrontDip = (nz >= 0.05 && absX < 0.24 && ny > 0.84 && ny < 0.94 && (absX * 0.85 + max(0.0, 0.92 - ny) * 1.4) < 0.24);
+
 if (absX >= 0.54 && ny > 0.44) {
   regionColor = absX >= 0.85 ? uCuffColor : uSleeveColor;
-} else if (ny > 0.855 && absX < 0.32) {
+} else if (isCollarBack || isCollarFrontDip) {
   regionColor = uCollarColor;
 } else if (absX < 0.54 && ny >= 0.03 && ny <= 0.86) {
   float vCoord = clamp((ny - 0.03) / 0.83, 0.0, 1.0);
@@ -206,6 +228,10 @@ export function updateSceneUniforms({
 
   sceneRoot.traverse((obj) => {
     if (!obj.isMesh || !obj.material) return;
+    if (obj.userData?.isInnerLining) {
+      obj.material.color.copy(computeInnerLiningColor(bodyColor));
+      return;
+    }
     const uniforms = obj.material.userData?.jerseyUniforms;
     if (!uniforms) return;
     uniforms.uBodyColor.value.copy(bodyColor);

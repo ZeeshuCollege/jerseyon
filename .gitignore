@@ -5,6 +5,9 @@ node_modules/
 dist/
 dist-ssr/
 
+# Large proprietary CLO3D source project files
+*.zprj
+
 # Local environment secrets (never commit real secrets)
 .env
 .env.local
